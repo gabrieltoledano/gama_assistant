@@ -1,0 +1,13 @@
+# Configuración de Entorno y Servidores MCP
+
+version: "1.0"
+project_name: "gama_specs"
+
+# Model Context Protocol (MCP) Servers
+mcps: []
+
+# Preferencias del agente
+preferences:
+  language: "es-AR"
+  auto_update_master: true
+  require_docs_on_feature_done: true
