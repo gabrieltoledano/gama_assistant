@@ -1,6 +1,6 @@
 # Contexto y Recursos del Proyecto (context.md)
 
-Este archivo define la arquitectura técnica, el stack tecnológico predeterminado y los entornos de ejecución para los proyectos basados en el esqueleto **Gama Specs**.
+Este archivo define la arquitectura técnica, el stack tecnológico predeterminado y los entornos de ejecución para los proyectos basados en el esqueleto **Gama Specs** optimizado para **Antigravity**.
 
 ---
 
@@ -25,14 +25,14 @@ Este archivo define la arquitectura técnica, el stack tecnológico predetermina
 ## 🔐 Entornos y Accesos de Desarrollo
 
 ### 1. Estación de Trabajo Local (PC de Desarrollo)
-- Entorno de edición y control de versiones (VS Code / Antigravity).
+- Entorno de edición y control de versiones con **Antigravity IDE**.
 - **Nota:** No posee ejecutable local de PHP. Scripts auxiliares por terminal se corren en Python.
 
 ### 2. Servidor de Desarrollo en la Nube (Linux + Apache)
 - Servidor Linux con pila LAMP donde se despliegan y prueban las ramas de desarrollo.
 - **Acceso Web:** Publicado bajo dominio de desarrollo en subcarpetas: `https://gamalabs.net/[nombre-proyecto]/`
 - **Testing & Validación de IA:**
-  - Pruebas visuales/UI: Vía subagentes de navegador web / Browser.
+  - Pruebas visuales/UI: Vía subagentes de navegador web / Browser subagent.
   - Comandos y logs del servidor: Vía acceso SSH (si está configurado en el proyecto).
 
 ### 3. Entorno de Producción
@@ -42,7 +42,6 @@ Este archivo define la arquitectura técnica, el stack tecnológico predetermina
 ---
 
 ## 📐 Arquitectura del Sistema
-*(Completar con la estructura de carpetas o capas del proyecto específico).*
 
 ```
 / (Raíz del proyecto)
@@ -51,5 +50,5 @@ Este archivo define la arquitectura técnica, el stack tecnológico predetermina
 │   ├── css/
 │   └── js/
 ├── src/                       # Clases, controladores y servicios PHP Vanilla
-└── .agents/                   # Especificaciones e instrucciones de IA
+└── .agents/                   # Especificaciones e instrucciones unificadas de Antigravity
 ```

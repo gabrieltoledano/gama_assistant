@@ -13,7 +13,7 @@ Este archivo es la biblioteca centralizada de referencias, documentaciones de AP
 
 ## 🗄️ Base de Datos & Esquemas (`mysql-dba`)
 - **Diagrama Entidad-Relación (MER):** `TBD (Ej: enlace a dbdiagram.io / Mermaid)`
-- **Esquema SQL de Referencia:** `./.agents/docs/database.md`
+- **Esquema SQL de Referencia:** [database.md](file:///.agents/docs/database.md)
 
 ## ⚡ Automatizaciones & Workflows (`n8n-integrator`)
 - **Documentación Oficial n8n:** `https://docs.n8n.io/`
