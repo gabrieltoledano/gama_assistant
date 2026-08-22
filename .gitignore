@@ -1,0 +1,12 @@
+# Ignorar credenciales y variables de entorno sensibles
+.env
+.env.local
+.env.*.local
+
+# Ignorar archivos temporales y caches del sistema
+.DS_Store
+Thumbs.db
+*.log
+tmp/
+node_modules/
+vendor/
