@@ -1,30 +1,35 @@
 # 🔗 Recursos, APIs y Documentación Externa (resources.md)
 
-Este archivo centraliza todos los enlaces externos, documentación oficial de APIs, colecciones de Postman/OpenAPI y entornos de prueba necesarios para el proyecto.
+Este archivo es la biblioteca centralizada de referencias, documentaciones de APIs, especificadores de UI y esquemas para los agentes e integrantes del proyecto.
+
+> ⚠️ **Nota de Seguridad:** Las credenciales, API Keys y secretos **NUNCA** se almacenan en este archivo. Consultar `.env.example` y configurar `.env` local.
 
 ---
 
-## 🌐 Documentación Oficial & APIs de Terceros
+## 🐘 Backend & Framework PHP (`php-architect`)
+- **Documentación del Framework Propio:** `TBD (Ej: https://docs.miframework.com)`
+- **Manual Oficial PHP:** `https://www.php.net/manual/es/`
+- **Estándares PSR (PSR-12, PSR-4):** `https://www.php-fig.org/psr/`
 
-- **PHP & Framework Propio:**
-  - Documentación de Referencia del Framework: `TBD`
-  - PHP Manual Oficial: `https://www.php.net/manual/es/`
-- **n8n Automation:**
-  - Documentación de Nodos y Webhooks: `https://docs.n8n.io/`
-- **Servicios Externos Integrados (Mercado Pago, WhatsApp, CRMs, etc.):**
-  - Mercado Pago Developers API: `https://www.mercadopago.com.ar/developers/es/reference`
-  - WhatsApp Business Cloud API: `https://developers.facebook.com/docs/whatsapp/cloud-api`
+## 🗄️ Base de Datos & Esquemas (`mysql-dba`)
+- **Diagrama Entidad-Relación (MER):** `TBD (Ej: enlace a dbdiagram.io / Mermaid)`
+- **Esquema SQL de Referencia:** `./.agents/docs/database.md`
 
----
+## ⚡ Automatizaciones & Workflows (`n8n-integrator`)
+- **Documentación Oficial n8n:** `https://docs.n8n.io/`
+- **Nodos Integrados & HTTP Request:** `https://docs.n8n.io/integrations/builtin/`
 
-## 🔌 Colecciones de API y Especificaciones
+## 🔌 Servicios Externos & Integraciones (`external-integrations`)
+- **GoHighLevel / Ventry CRM v2 API Docs:** `https://highlevel.stoplight.io/docs/material/`
+- **ClickUp API v2 Reference:** `https://clickup.com/api/`
+- **Mercado Pago Developers API:** `https://www.mercadopago.com.ar/developers/es/reference`
+- **WhatsApp Business Cloud API:** `https://developers.facebook.com/docs/whatsapp/cloud-api`
+- **Postman / Insomnia Workspace:** `TBD (Ej: https://god.mw.postman.co/workspace/my-team)`
+- **Especificación OpenAPI / Swagger:** `TBD (Ej: ./.agents/docs/openapi.json)`
 
-- **Postman / Insomnia Workflows:** `TBD`
-- **Especificación OpenAPI / Swagger:** `TBD`
+## 📋 Gestión de Proyectos & CRM
+- **Plataforma Ventry CRM (White Label GHL):** `https://app.ventrycrm.com` (o dominio de acceso asignado)
+- **ClickUp Workspace:** `https://app.clickup.com`
 
----
-
-## 🧪 Entornos de Sandbox y Pruebas
-
-- **Mercado Pago Sandbox Test Credentials:** Ver `.env.example`
-- **Instancia de Pruebas de n8n:** `TBD`
+## 🎨 UI/UX & Diseños (Frontend)
+- **Tablero Figma / Miro:** `TBD`

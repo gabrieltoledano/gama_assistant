@@ -1,13 +1,57 @@
-# Configuración de Entorno y Servidores MCP
-
+# Configuración de Runtime y Herramientas para Agentes de IA
 version: "1.0"
-project_name: "gama_specs"
+project_name: "gama_specs_base"
 
-# Model Context Protocol (MCP) Servers
-mcps: []
-
-# Preferencias del agente
+# Preferencias generales del agente para este proyecto
 preferences:
   language: "es-AR"
-  auto_update_master: true
+  auto_update_history: true
   require_docs_on_feature_done: true
+
+# 🔌 Model Context Protocol (MCP) Servers
+# Descomentar y configurar los MCPs requeridos para el proyecto clonado.
+mcps:
+  # ⚡ MCP Server para n8n (Gestión de Workflows y ejecuciones)
+  # - name: "n8n-mcp"
+  #   type: "sse"
+  #   url: "https://tu-instancia-n8n.com/mcp/sse"
+  #   headers:
+  #     X-N8N-API-KEY: "${N8N_API_KEY}"
+  #   description: "Permite a la IA listar, activar, probar y modificar workflows en n8n."
+
+  # 💬 MCP Server para Discord (Notificaciones, alertas y bots)
+  # - name: "discord-mcp"
+  #   command: "npx"
+  #   args: ["-y", "@modelcontextprotocol/server-discord"]
+  #   env:
+  #     DISCORD_BOT_TOKEN: "${DISCORD_BOT_TOKEN}"
+  #   description: "Permite a la IA enviar notificaciones, leer canales y gestionar alertas en Discord."
+
+  # 🗄️ MCP Server para MySQL (Inspección y ejecución segura de queries)
+  # - name: "mysql-mcp"
+  #   command: "npx"
+  #   args: ["-y", "@modelcontextprotocol/server-mysql"]
+  #   env:
+  #     MYSQL_HOST: "localhost"
+  #     MYSQL_USER: "root"
+  #     MYSQL_PASSWORD: "${DB_PASSWORD}"
+  #     MYSQL_DATABASE: "${DB_NAME}"
+  #   description: "Permite a la IA inspeccionar esquemas, tablas y ejecutar queries en desarrollo."
+
+  # 📋 MCP Server para ClickUp (Gestión de tareas, tickets y espacios)
+  # - name: "clickup-mcp"
+  #   command: "npx"
+  #   args: ["-y", "@modelcontextprotocol/server-clickup"]
+  #   env:
+  #     CLICKUP_API_KEY: "${CLICKUP_API_KEY}"
+  #     CLICKUP_TEAM_ID: "${CLICKUP_TEAM_ID}"
+  #   description: "Permite a la IA gestionar tareas, consultar estados y crear tickets en ClickUp."
+
+  # 📈 MCP Server para GoHighLevel / Ventry CRM (Gestión de contactos, oportunidades y subcuentas)
+  # - name: "gohighlevel-mcp"
+  #   command: "npx"
+  #   args: ["-y", "gohighlevel-mcp-server"]
+  #   env:
+  #     GHL_API_KEY: "${GHL_API_KEY}"
+  #     GHL_LOCATION_ID: "${GHL_LOCATION_ID}"
+  #   description: "Permite a la IA consultar contactos, oportunidades y Workflows en Ventry CRM (GoHighLevel)."

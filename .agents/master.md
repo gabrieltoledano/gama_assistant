@@ -1,17 +1,52 @@
-# Documento Maestro - Visión y Registro del Proyecto
+# 🎯 Documento Maestro del Producto (master.md)
 
-## 🎯 Visión General
-Gama Specs es el esqueleto de especificaciones reutilizable para proyectos de desarrollo asistidos por IA. Define reglas, contexto, habilidades y flujo de documentación técnica viva.
+Este archivo es la **fuente de la verdad** sobre la visión del producto, el alcance funcional, el roadmap de desarrollo y el banco de ideas en discusión.
 
-## 📌 Estado Actual y Roadmap
-- [x] Creación de la estructura base de directorios y archivos.
-- [x] Adaptación al estándar nativo `.agents/` y migración de habilidades a `SKILL.md`.
-- [x] Definición y configuración de la matriz de subagentes especializados.
-- [x] Implementación del módulo de registro histórico `.agents/history/` (`CHANGELOG.md` y `DECISIONS.md`).
-- [x] Creación de [.agents/resources.md](file:///.agents/resources.md) para la gestión centralizada de recursos y APIs externas.
-- [ ] Definición detallada de habilidades `meta` y `project`.
+---
 
-## 📜 Historial de Cambios y Decisiones
-Para consultar la bitácora completa de eventos y el registro de decisiones arquitectónicas (ADR), ver la carpeta [.agents/history/](file:///.agents/history/):
-- 📜 **Eventos e Hitos:** [.agents/history/CHANGELOG.md](file:///.agents/history/CHANGELOG.md)
-- 💡 **Decisiones e Ideas (ADR):** [.agents/history/DECISIONS.md](file:///.agents/history/DECISIONS.md)
+## 🚀 Visión General del Producto
+*(Describir de forma clara qué hace la aplicación, qué problema resuelve, quiénes son los usuarios finales y cuál es el objetivo principal del proyecto).*
+
+- **Nombre del Proyecto:** `[Nombre del Proyecto]`
+- **Propósito Principal:** `[Breve descripción del objetivo clave]`
+- **Cliente / Audiencia:** `[A quién está dirigido]`
+
+---
+
+## 🎯 Alcance & Módulos Principales
+*(Listar los grandes módulos o épicas que componen el sistema).*
+
+1. **Módulo 1:** `[Descripción breve, ej: Integración Ventry CRM]`
+2. **Módulo 2:** `[Descripción breve, ej: API PHP de Backend]`
+3. **Módulo 3:** `[Descripción breve, ej: Automatizaciones n8n]`
+
+---
+
+## 📌 Estado Actual & Roadmap (Entregables Aprobados)
+*(Checklist dinámico del progreso del proyecto).*
+
+- [ ] **Fase 1: Inicialización & Configuración Base**
+  - [ ] Definir variables de entorno en `.env` y configurar accesos.
+  - [ ] Diseñar modelo de base de datos MySQL inicial.
+- [ ] **Fase 2: Desarrollo Core**
+  - [ ] Implementar arquitectura PHP base.
+  - [ ] Construir endpoints de API / Webhooks.
+- [ ] **Fase 3: Integraciones & Automatización**
+  - [ ] Configurar flujos de n8n.
+  - [ ] Conectar servicios de terceros (Ventry CRM / Mercado Pago).
+
+---
+
+## 💡 Backlog de Ideas & Pizarra de Ideación (En Discusión)
+*(Sección informal para registrar ideas, mejoras sugeridas o alternativas técnicas antes de ser aprobadas e incorporadas al Roadmap).*
+
+- ❓ **[Idea 1]:** `[Descripción o duda a discutir con la IA]`
+- ❓ **[Idea 2]:** `[Descripción o duda a discutir con la IA]`
+
+---
+
+## 🔗 Referencias Rápidas
+- 📋 **Instrucciones:** [.agents/instructions.md](file:///.agents/instructions.md)
+- 🏗️ **Contexto Técnico:** [.agents/context.md](file:///.agents/context.md)
+- 🔗 **Recursos & APIs:** [.agents/resources.md](file:///.agents/resources.md)
+- 📜 **Historial & Decisiones (ADRs):** [.agents/history/](file:///.agents/history/)
