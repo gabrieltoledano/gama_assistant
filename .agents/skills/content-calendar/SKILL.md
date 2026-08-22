@@ -1,12 +1,12 @@
 ---
 name: content-calendar
-description: Procedimiento para diseñar calendarios de contenido editorial basados en el perfil del cliente (Marketing/[Cliente]/profile.md), doble persistencia (Google Sheets y local) y control de no repetición de temas.
+description: Procedimiento para diseñar calendarios de contenido editorial basados en el perfil del cliente (profile.md), persistencia exclusiva en Markdown (.md) y sincronización directa por API a Google Sheets.
 ---
 
 # Skill: Content Calendar (Planificación Editorial y Social Media)
 
 ## Objetivo
-Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de formatos y tono de voz definidos en `Marketing/[NombreCliente]/profile.md`, sincronizando el resultado en la pestaña `Calendario` del Google Sheet y en el archivo local `Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md`.
+Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de formatos y tono de voz definidos en `Marketing/[NombreCliente]/profile.md`, guardando el resultado localmente **exclusivamente en formato Markdown (`.md`)** y sincronizando la tabla directamente por API a la pestaña `Calendario` de Google Sheets.
 
 ---
 
@@ -14,26 +14,23 @@ Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de 
 
 ### Paso 1: Lectura del Perfil del Cliente (`Marketing/[Cliente]/profile.md`)
 1. Abrir y consultar `Marketing/[NombreCliente]/profile.md`.
-2. Extraer los datos contractuales y técnicos:
-   - URL del Google Sheet y Pestaña por defecto (`Calendario`).
-   - Cuota mensual ($N$ publicaciones).
-   - Desglose de formatos acordados (ej: 2 Videos, 2 Stories, 4 Carruseles/Imágenes).
-   - Tono de voz (ej: Formal, conservador) y Restricciones (ej: Sin humor).
+2. Extraer cuota mensual, formatos acordados, tono de voz, restricciones y URL del Google Sheet.
 
 ### Paso 2: Lectura de Memoria Histórica Local (`Marketing/[Cliente]/`)
-1. Inspeccionar el archivo del mes anterior (`[Cliente]_[Año]_[MesAnterior].md`).
-2. Identificar qué productos o temáticas se promovieron recientemente para excluirlos de la prioridad del mes activo (regla de no repetición prematura).
+1. Inspeccionar el archivo `.md` del mes anterior (`[Cliente]_[Año]_[MesAnterior].md`).
+2. Identificar qué productos o temáticas se promovieron recientemente para excluirlos de la prioridad del mes activo.
 
-### Paso 3: Mapeo de Ideas del Prompt ($K$ solicitudes del usuario)
-1. Extraer las $K$ ideas enviadas en la solicitud del mes.
-2. Asignarles el formato que mejor se adapte según las cuotas de formatos disponibles en `profile.md`.
+### Paso 3: Generación y Algoritmo de Rotación
+1. Ubicar las solicitudes explícitas recibidas en el prompt.
+2. Generar las propuestas profesionales faltantes rotando catálogo y temáticas.
+3. Respetar el desglose exacto de formatos (videos, historias, carruseles) y tono de voz.
 
-### Paso 4: Algoritmo de Completado & Respeto Estricto de Formatos ($N - K$ piezas)
-1. Calcular la cantidad de piezas faltantes ($N - K$).
-2. Asignar los formatos restantes exactos para cumplir el desglose de `profile.md` (ej: completar los 2 videos, 2 stories y 4 carruseles).
-3. Seleccionar temáticas no promovidas el mes anterior navegando la web del cliente o su catálogo.
-4. Aplicar estrictamente el tono de comunicación y restricciones (formal vs informal, con/sin humor).
+### Paso 4: Persistencia Exclusiva en Markdown (`.md`)
+1. Crear/actualizar la carpeta `Marketing/[NombreCliente]/`.
+2. Guardar la grilla únicamente en el archivo `.md`: `Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md`.
+3. **Queda prohibido guardar archivos `.csv` en disco.**
 
-### Paso 5: Doble Persistencia & Sincronización
-1. Cargar la grilla en la pestaña `Calendario` del Google Sheet indicado en `profile.md`.
-2. Guardar la copia local idéntica en `Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md`.
+### Paso 5: Sincronización Directa por API a Google Sheets
+1. Ejecutar el script:
+   `python .agents/scripts/sync_to_sheets.py <SPREADSHEET_ID_O_URL> Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md Calendario`
+2. El script parseará la tabla Markdown directamente en memoria y actualizará la pestaña `Calendario` en Google Sheets.
