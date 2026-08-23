@@ -16,7 +16,7 @@
 - **Google Sheet URL:** `https://docs.google.com/spreadsheets/d/1XkuJwNVpZRcFDW6y9dosFNb1gtfqgPOYv131cTIC4G4/edit?usp=sharing`
 - **Pestaña por Defecto:** `Calendario`
 - **Cuota Mensual Contratada:** 8 publicaciones por mes.
-- **Desglose de Formatos Acordados:**
+- **Desglose de Formatos Acordados:** (No es excluyente, podemos variar esta proporción)
   - 🎥 **Videos cortos / Reels:** 2 por mes.
   - 📸 **Historias (Stories):** 2 secuencias por mes (Checklists / Filtro por línea).
   - 🖼️ **Carruseles / Placas Técnicas:** 4 por mes.

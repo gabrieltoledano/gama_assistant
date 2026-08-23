@@ -15,6 +15,7 @@ Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de 
 ### Paso 1: Lectura del Perfil del Cliente (`Marketing/[Cliente]/profile.md`)
 1. Abrir y consultar `Marketing/[NombreCliente]/profile.md`.
 2. Extraer cuota mensual, formatos acordados, tono de voz, restricciones y URL del Google Sheet.
+3. Tomar en cuenta los recursos disponibles en la pestaña estándar `Recursos` del Google Sheet del cliente (ej: columna **Frases Comodín** para cierres persuasivos o eslóganes).
 
 ### Paso 2: Lectura de Memoria Histórica Local (`Marketing/[Cliente]/`)
 1. Inspeccionar el archivo `.md` del mes anterior (`[Cliente]_[Año]_[MesAnterior].md`).
@@ -30,7 +31,14 @@ Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de 
 ### Paso 5: Generación y Algoritmo de Rotación
 1. Ubicar las solicitudes explícitas recibidas en el prompt.
 2. Generar las propuestas profesionales faltantes basándose en el análisis de competencia, tendencias y rotación del catálogo.
-3. Respetar el desglose exacto de formatos (videos, historias, carruseles) y tono de voz.
+3. **Uso Opcional de Recursos ("Frases Comodín"):** Cuando la ocasión lo amerite y agregue valor al copy, integrar frases de cierre o ganchos de la columna *Frases Comodín* de la pestaña `Recursos`.
+4. Respetar la estructura exacta de 13 columnas para la tabla:
+   `| ID | Fecha Sugerida | Red Social | Formato | Pilar de Contenido | Origen | Gancho (Hook) | Copy | Hashtags | CTA | Estado | Link Recurso Drive | Link Publicación |`
+   - **ID:** Sin negritas ni asteriscos (ej: `01`, `02`).
+   - **Copy:** Texto enriquecido sin etiquetas HTML (`<br>`), con iconografía/emojis moderados y listo para publicación en redes.
+   - **Estado:** `Pendiente` (por defecto en generación).
+   - **Link Recurso Drive:** `-` (hasta que el diseñador adjunte el asset).
+   - **Link Publicación:** `-` (hasta que la pieza sea publicada).
 
 ### Paso 6: Persistencia Exclusiva en Markdown (`.md`)
 1. Crear/actualizar la carpeta `Marketing/[NombreCliente]/`.
