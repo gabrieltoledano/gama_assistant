@@ -38,7 +38,7 @@ Generar presupuestos comerciales profesionales, estandarizados y listos para env
 ### Ubicación
 Todos los presupuestos se almacenan en:
 ```
-Presupuestos/
+.output/Presupuestos/
 ```
 > Si la carpeta no existe, crearla antes de guardar el archivo.
 
@@ -82,7 +82,7 @@ Ejecutar la lectura del CSV de la pestaña `Precios` para obtener el valor vigen
 5. Formatear en ARS con separador de miles con punto y `.-` al final.
 
 ### Paso 4: Persistencia en Markdown
-Crear el archivo en `Presupuestos/{yyyy-mm-dd}_{Cliente}-{concepto}.md` utilizando la plantilla correspondiente.
+Crear el archivo en `.output/Presupuestos/{yyyy-mm-dd}_{Cliente}-{concepto}.md` utilizando la plantilla correspondiente.
 
 ---
 

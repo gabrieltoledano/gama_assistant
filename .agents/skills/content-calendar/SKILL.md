@@ -6,18 +6,18 @@ description: Procedimiento para diseñar calendarios de contenido editorial basa
 # Skill: Content Calendar (Planificación Editorial y Social Media)
 
 ## Objetivo
-Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de formatos y tono de voz definidos en `Marketing/[NombreCliente]/profile.md`, investigando la competencia y tendencias del mercado, guardando el resultado localmente **exclusivamente en formato Markdown (`.md`)** y sincronizando la tabla directamente por API a la pestaña `Calendario` de Google Sheets.
+Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de formatos y tono de voz definidos en `.output/Marketing/[NombreCliente]/profile.md`, investigando la competencia y tendencias del mercado, guardando el resultado localmente **exclusivamente en formato Markdown (`.md`)** y sincronizando la tabla directamente por API a la pestaña `Calendario` de Google Sheets.
 
 ---
 
 ## Instrucciones de Procedimiento Paso a Paso
 
-### Paso 1: Lectura del Perfil del Cliente (`Marketing/[Cliente]/profile.md`)
-1. Abrir y consultar `Marketing/[NombreCliente]/profile.md`.
+### Paso 1: Lectura del Perfil del Cliente (`.output/Marketing/[Cliente]/profile.md`)
+1. Abrir y consultar `.output/Marketing/[NombreCliente]/profile.md`.
 2. Extraer cuota mensual, formatos acordados, tono de voz, restricciones, URL del Google Sheet y Drive de Recursos de Contenido.
 3. Tomar en cuenta los recursos disponibles en la pestaña estándar `Recursos` del Google Sheet del cliente (ej: columna **CTA** para cierres persuasivos y columna **Efemérides** para fechas especiales).
 
-### Paso 2: Lectura de Memoria Histórica Local (`Marketing/[Cliente]/`)
+### Paso 2: Lectura de Memoria Histórica Local (`.output/Marketing/[Cliente]/`)
 1. Inspeccionar el archivo `.md` del mes anterior (`[Cliente]_[Año]_[MesAnterior].md`).
 2. Identificar qué productos o temáticas se promovieron recientemente para excluirlos de la prioridad del mes activo.
 
@@ -49,11 +49,11 @@ Al final del archivo `.md`, incluir las tres secciones de cierre:
 - **💡 Sugerencias Profesionales para el Próximo Mes:** Propuestas tácticas para la siguiente planificación.
 
 ### Paso 7: Persistencia Exclusiva en Markdown (`.md`)
-1. Crear/actualizar la carpeta `Marketing/[NombreCliente]/`.
-2. Guardar el contenido completo únicamente en el archivo `.md`: `Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md`.
+1. Crear/actualizar la carpeta `.output/Marketing/[NombreCliente]/`.
+2. Guardar el contenido completo únicamente en el archivo `.md`: `.output/Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md`.
 3. **Queda prohibido guardar archivos `.csv` en disco.**
 
 ### Paso 8: Sincronización Directa por API a Google Sheets
 1. Ejecutar el script:
-   `python .agents/scripts/sync_to_sheets.py <SPREADSHEET_ID_O_URL> Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md Calendario`
+   `python .output/scripts/sync_to_sheets.py <SPREADSHEET_ID_O_URL> .output/Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md Calendario`
 2. El script parseará únicamente la tabla Markdown en memoria y actualizará la pestaña `Calendario` en Google Sheets con menú desplegable en *Estado*, colores aguados por fila y formato estético.

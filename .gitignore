@@ -1,6 +1,11 @@
+# Entorno y credenciales
 .env
 .env.local
-.agents/tokens/
-.agents/docs/*.json
+.env.*.local
+
+# Carpeta de salida y artefactos dinámicos generados por la IA
+.output/
+
+# Logs y temporales
 scratch/
 *.log
