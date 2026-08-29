@@ -14,8 +14,8 @@ Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de 
 
 ### Paso 1: Lectura del Perfil del Cliente (`Marketing/[Cliente]/profile.md`)
 1. Abrir y consultar `Marketing/[NombreCliente]/profile.md`.
-2. Extraer cuota mensual, formatos acordados, tono de voz, restricciones y URL del Google Sheet.
-3. Tomar en cuenta los recursos disponibles en la pestaña estándar `Recursos` del Google Sheet del cliente (ej: columna **Frases Comodín** para cierres persuasivos o eslóganes).
+2. Extraer cuota mensual, formatos acordados, tono de voz, restricciones, URL del Google Sheet y Drive de Recursos de Contenido.
+3. Tomar en cuenta los recursos disponibles en la pestaña estándar `Recursos` del Google Sheet del cliente (ej: columna **CTA** para cierres persuasivos y columna **Efemérides** para fechas especiales).
 
 ### Paso 2: Lectura de Memoria Histórica Local (`Marketing/[Cliente]/`)
 1. Inspeccionar el archivo `.md` del mes anterior (`[Cliente]_[Año]_[MesAnterior].md`).
@@ -31,21 +31,29 @@ Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de 
 ### Paso 5: Generación y Algoritmo de Rotación
 1. Ubicar las solicitudes explícitas recibidas en el prompt.
 2. Generar las propuestas profesionales faltantes basándose en el análisis de competencia, tendencias y rotación del catálogo.
-3. **Uso Opcional de Recursos ("Frases Comodín"):** Cuando la ocasión lo amerite y agregue valor al copy, integrar frases de cierre o ganchos de la columna *Frases Comodín* de la pestaña `Recursos`.
-4. Respetar la estructura exacta de 13 columnas para la tabla:
-   `| ID | Fecha Sugerida | Red Social | Formato | Pilar de Contenido | Origen | Gancho (Hook) | Copy | Hashtags | CTA | Estado | Link Recurso Drive | Link Publicación |`
+3. **Uso de Efemérides (Recurso Secundario / Fallback):** Las efemérides consultadas únicamente en la pestaña `Recursos` del Google Sheet de cada cliente se utilizan **exclusivamente como alternativa de sugerencia** cuando las ideas o requerimientos del cliente no alcancen para cubrir la cuota de publicaciones del mes. **NO es obligatorio usar efemérides.** Se recurre a ellas únicamente cuando no exista otro tema comercial, técnico o de producto más relevante para sugerir.
+4. **Uso Opcional de Recursos ("CTA"):** Cuando la ocasión lo amerite y agregue valor al copy, integrar frases de cierre de la columna *CTA* de la pestaña `Recursos` del Google Sheet del cliente.
+5. Respetar la estructura exacta de 14 columnas para la tabla:
+   `| ID | Fecha Sugerida | Red Social | Formato | Pilar de Contenido | Origen | Gancho (Hook) | Indicación Visual / Arte | Copy | Hashtags | CTA | Estado | Link Recurso Drive | Link Publicación |`
    - **ID:** Sin negritas ni asteriscos (ej: `01`, `02`).
+   - **Indicación Visual / Arte:** Instrucción técnica sobre la portada, composición gráfica o primeros 3s del video.
    - **Copy:** Texto enriquecido sin etiquetas HTML (`<br>`), con iconografía/emojis moderados y listo para publicación en redes.
    - **Estado:** `Pendiente` (por defecto en generación).
    - **Link Recurso Drive:** `-` (hasta que el diseñador adjunte el asset).
    - **Link Publicación:** `-` (hasta que la pieza sea publicada).
 
-### Paso 6: Persistencia Exclusiva en Markdown (`.md`)
+### Paso 6: Generación de Notas Estratégicas & Diagnóstico al Pie
+Al final del archivo `.md`, incluir las tres secciones de cierre:
+- **📈 Tendencias del Rubro & Redes Sociales:** Novedades de la industria y formato en plataformas.
+- **🔍 Análisis de Competencia & Oportunidades:** Puntos clave del *benchmarking* y vacíos de contenido.
+- **💡 Sugerencias Profesionales para el Próximo Mes:** Propuestas tácticas para la siguiente planificación.
+
+### Paso 7: Persistencia Exclusiva en Markdown (`.md`)
 1. Crear/actualizar la carpeta `Marketing/[NombreCliente]/`.
-2. Guardar la grilla únicamente en el archivo `.md`: `Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md`.
+2. Guardar el contenido completo únicamente en el archivo `.md`: `Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md`.
 3. **Queda prohibido guardar archivos `.csv` en disco.**
 
-### Paso 7: Sincronización Directa por API a Google Sheets
+### Paso 8: Sincronización Directa por API a Google Sheets
 1. Ejecutar el script:
    `python .agents/scripts/sync_to_sheets.py <SPREADSHEET_ID_O_URL> Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md Calendario`
-2. El script parseará la tabla Markdown directamente en memoria y actualizará la pestaña `Calendario` en Google Sheets con formato visual estético.
+2. El script parseará únicamente la tabla Markdown en memoria y actualizará la pestaña `Calendario` en Google Sheets con menú desplegable en *Estado*, colores aguados por fila y formato estético.

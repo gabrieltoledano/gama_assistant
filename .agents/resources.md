@@ -31,5 +31,13 @@ Este archivo es la biblioteca centralizada de referencias, documentaciones de AP
 - **Plataforma Ventry CRM (White Label GHL):** `https://app.ventrycrm.com` (o dominio de acceso asignado)
 - **ClickUp Workspace:** `https://app.clickup.com`
 
+## 📢 Recursos de Copywriting & Redes Sociales (`marketing-social-media`)
+- **Estructura Estándar de Google Sheets:**
+  - **Pestaña `Calendario`:** Grilla principal de publicaciones del mes (13 columnas estándar).
+  - **Pestaña `Recursos`:** Biblioteca dinámica de activos de marca reutilizables.
+    - **Columna `Frases Comodín`:** Listado de frases de cierre, ganchos recurrentes y eslóganes institucionales utilizables según amerite el copy.
+
+---
+
 ## 🎨 UI/UX & Diseños (Frontend)
 - **Tablero Figma / Miro:** `TBD`
