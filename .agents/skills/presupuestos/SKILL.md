@@ -82,7 +82,7 @@ Ejecutar la lectura del CSV de la pestaña `Precios` para obtener el valor vigen
 5. Formatear en ARS con separador de miles con punto y `.-` al final.
 
 ### Paso 4: Persistencia en Markdown
-Crear el archivo en `.output/Presupuestos/{yyyy-mm-dd}_{Cliente}-{concepto}.md` utilizando la plantilla correspondiente.
+Crear el archivo en `.output/Presupuestos/{yyyy-mm-dd}_{Cliente}_{concepto}.md` utilizando la plantilla correspondiente.
 
 ---
 
