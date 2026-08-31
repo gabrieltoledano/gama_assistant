@@ -1,0 +1,125 @@
+---
+name: google-slides
+description: Procedimiento estandarizado para generar presentaciones ejecutivas de informes de campañas y calendarios de redes sociales en Google Slides, sincronizando automáticamente copys, metadatos y piezas gráficas (estáticas y carruseles) alojadas en Google Drive.
+---
+
+# Skill: Google Slides (Informes Visuales y Presentaciones de Campaña)
+
+## Objetivo
+Generar presentaciones profesionales en **Google Slides** listas para presentar a clientes comerciales, que exhiban la grilla de contenidos mensuales, previsualización de piezas gráficas (estáticas y carruseles múltiples), ganchos (hooks), textos persuasivos (copys), hashtags, llamados a la acción (CTAs) y secuencias de Stories estratégicas.
+
+---
+
+## 🏗️ Arquitectura de Autenticación & Acceso a Google Workspace
+
+Las operaciones sobre Google Slides y Google Drive se realizan mediante **OAuth2 User Authorization** utilizando las credenciales y tokens almacenados en:
+- **Tokens:** `.output/tokens/google_token.json`
+- **Client Secrets:** `.output/docs/client_secret_*.json`
+- **Alcances (*Scopes*) Requeridos:**
+  ```python
+  SCOPES = [
+      'https://www.googleapis.com/auth/presentations', # Crear y editar diapositivas
+      'https://www.googleapis.com/auth/drive',         # Acceso a carpetas y assets
+      'https://www.googleapis.com/auth/spreadsheets',  # Sincronización de planillas
+      'https://www.googleapis.com/auth/documents'      # Documentos de texto
+  ]
+  ```
+
+---
+
+## 🏛️ Estructura Estándar de la Presentación de Campaña
+
+Toda presentación de informe mensual para clientes debe componerse de las siguientes secciones estructuradas:
+
+### 1. Diapositiva 1: Portada Ejecutiva (Dark/Brand Theme)
+- Fondo oscuro institucional (`#0A1931` o color primario de marca).
+- Título principal: `[CLIENTE] | CALENDARIO EDITORIAL - [MES AÑO]`.
+- Subtítulo: Cantidad de piezas de feed + historias interactivas.
+- Metadatos: Canales destino (Instagram, Facebook, LinkedIn), Agencia preparadora y fecha de emisión.
+
+### 2. Diapositiva 2: Vista General del Feed (Overview)
+- Cuadrícula o tira horizontal con las miniaturas (*thumbnails*) de todas las piezas gráficas del mes.
+- Tarjeta debajo de cada miniatura con: N° de Pieza, Fecha programada, Título temático y Pilar de contenido.
+- Resumen inferior de la estrategia de Historias (Stories).
+
+### 3. Diapositivas 3 a N: Detalle de Cada Pieza Gráfica
+Diseño dividido en 2 columnas:
+- **Columna Izquierda (Visual / Mockup):**
+  - **Piezas Estáticas:** Imagen PNG en alta resolución (`3600000 x 3600000 EMU` / cuadrado 1:1).
+  - **Carruseles (2 placas):** 2 imágenes lado a lado (`1750000 x 1750000 EMU`).
+  - **Carruseles (4 placas):** Cuadrícula 2x2 (`1750000 x 1750000 EMU` cada placa).
+- **Columna Derecha (Card de Información Editorial):**
+  - Encabezado: Fecha sugerida, Pilar de contenido, Redes destino y Formato.
+  - 🎯 **Gancho / Hook**
+  - 📝 **Copywriting Persuasivo Estructurado**
+  - 🏷️ **Hashtags Oficiales**
+  - 👉 **CTA Comercial** (WhatsApp, Sitio Web, Visita a local).
+
+### 4. Diapositiva N+1: Estrategia de Historias (Stories)
+- Desglose de 2 secuencias de stories estratégicas (Story 1 a 4).
+- Objetivos de interacción: Stickers interactivos, encuestas, enlaces directos y filtros de compra.
+
+### 5. Diapositiva Final: Próximos Pasos & Cronograma
+- Flujo de validación con el cliente.
+- Días y franjas horarias sugeridas para programación.
+- Novedades y foco temático para el mes siguiente.
+- Datos de contacto y mesa de ayuda.
+
+---
+
+## 🎨 Especificaciones Técnicas & Dimensiones (Google Slides API)
+
+- **Formato de Pantalla:** Panorámico 16:9 (`width: 9,144,000 EMU`, `height: 5,143,500 EMU`).
+- **Geometría de Tarjetas (Cards):** Utilizar `shapeType: 'RECTANGLE'` con esquinas rectas limpias y un borde sutil (`#D9E1EB`, 1pt). Evitar `ROUND_RECTANGLE` estándar para prevenir curvaturas excesivas que resten área útil al texto.
+- **Dimensiones de Columnas (Diapositivas de Pieza):**
+  - Columna Izquierda (Mockup / PNG): Ancho `3,450,000 EMU`, Alto `3,450,000 EMU` (X: `372,000 EMU`, Y: `1,100,000 EMU`).
+  - Columna Derecha (Card Editorial): Ancho ampliado `4,750,000 EMU`, Alto `3,880,000 EMU` (X: `4,020,000 EMU`, Y: `1,050,000 EMU`).
+- **Paleta Cromática Sugerida:**
+  - Azul Marino Oscuro / Navy: `#0A1931` (RGB: `0.04, 0.10, 0.20`)
+  - Azul Primario / Accent: `#005A9C` (RGB: `0.00, 0.35, 0.65`)
+  - Naranja / Alerta Comercial: `#F26522` (RGB: `0.95, 0.40, 0.10`)
+  - Fondo de Diapositiva: `#F4F7FA` (RGB: `0.96, 0.97, 0.98`)
+  - Fondo de Tarjetas: `#FFFFFF` (RGB: `1.0, 1.0, 1.0`)
+  - Borde Sutil: `#D9E1EB` (RGB: `0.85, 0.88, 0.92`)
+- **Jerarquía Tipográfica & Legibilidad:**
+  - Títulos de Diapositiva: `17pt Montserrat Bold`.
+  - Badges y Metadatos superiores: `10pt Montserrat Bold` (`#F26522`).
+  - Encabezados de Sección (🎯 GANCHO, 📝 COPY, 🏷️ HASHTAGS, 👉 CTA): `8.5pt Montserrat Bold`.
+  - Cuerpo del Texto y Copys Persuasivos: `8pt Roboto Regular` (garantiza que textos extensos, emojis y llamadas a la acción queden holgados dentro de la tarjeta sin desbordes ni solapamientos).
+
+---
+
+## 🛠️ Inserción de Imágenes desde Google Drive
+
+Para insertar imágenes alojadas en Google Drive dentro de Google Slides vía API:
+1. Asegurar permiso público de lectura al archivo:
+   ```python
+   drive_service.permissions().create(fileId=file_id, body={'role': 'reader', 'type': 'anyone'}).execute()
+   ```
+2. Utilizar el endpoint directo de renderizado de Google User Content:
+   ```python
+   image_url = f'https://lh3.googleusercontent.com/d/{file_id}'
+   ```
+3. Ejecutar la operación `createImage` en el batch update de la presentación.
+
+---
+
+## 🚀 Procedimiento de Ejecución Paso a Paso
+
+1. **Lectura de la Grilla Editorial:**
+   Consultar el archivo `.output/Marketing/[Cliente]/[Cliente]_[Año]_[Mes].md`.
+2. **Localización de Assets Gráficos:**
+   Buscar la carpeta del mes en Drive (`Mi unidad/GamaDigital/Marketing/[Cliente]/[Año]-[Mes]`) y mapear los IDs de los archivos PNG por N° de pieza.
+3. **Generación Automatizada:**
+   Ejecutar el script generador de diapositivas en `.output/scripts/`:
+   ```bash
+   python .output/scripts/generate_rapa_slides.py
+   ```
+4. **Manejo de Errores y Limpieza Automática:**
+   - Validar siempre que los `shapeType` utilicen enums válidos de la API (`ROUND_RECTANGLE`, `RECTANGLE`, `TEXT_BOX`).
+   - Calcular dinámicamente los índices de texto (`textRange: {'type': 'FIXED_RANGE', 'startIndex': ..., 'endIndex': len(texto)}}`) para evitar discrepancias de longitud.
+   - En caso de error durante el `batchUpdate`, el script debe capturar la excepción y eliminar inmediatamente la presentación borrador creada para no generar archivos duplicados o versiones rotas en Google Drive.
+5. **Organización en Drive:**
+   Ubicar la presentación directamente dentro de la carpeta del mes correspondiente del cliente (`parents=[TARGET_FOLDER_ID]`).
+6. **Entrega:**
+   Entregar el enlace directo en modo edición (`https://docs.google.com/presentation/d/[ID]/edit`) para revisión del cliente o equipo de cuentas.

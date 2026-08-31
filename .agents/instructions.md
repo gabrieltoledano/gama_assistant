@@ -51,3 +51,4 @@ Según el pedido del usuario, el Orquestador activa el rol correspondiente ubica
 - 🧰 **Write Docs:** [write-docs](file:///.agents/skills/write-docs/SKILL.md) — Documentación técnica viva en `.output/docs/`.
 - 🧰 **Update History:** [update-history](file:///.agents/skills/update-history/SKILL.md) — Registro en `.output/history/`.
 - 🧰 **Token Saver:** [token-saver](file:///.agents/skills/token-saver/SKILL.md) — Optimización de consumo de contexto.
+- 🧰 **Google Slides:** [google-slides](file:///.agents/skills/google-slides/SKILL.md) — Generación automatizada de informes visuales y presentaciones de campañas en Google Slides.
