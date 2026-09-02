@@ -24,7 +24,7 @@ Toda grilla generada en Markdown o volcada a Google Sheets debe respetar estrict
 | **F** | **Origen** | Categoría | Centro | `Requerimiento Cliente`, `Benchmarking`, `Rotación Catálogo`, `Efeméride`. |
 | **G** | **Gancho (Hook)** | Texto persuasivo | Izquierda | Titular o primeros 3 segundos de impacto. |
 | **H** | **Indicación Visual / Arte** | Instrucción técnica | Izquierda | Guía para el diseñador (composición, elementos visuales, portada, slides). |
-| **I** | **Copy** | Texto enriquecido | Izquierda | Redacción persuasiva estructurada (sin `<br>`, con emojis moderados). |
+| **I** | **Copy** | Texto enriquecido | Izquierda | Redacción persuasiva estructurada (sin `<br>`, con emojis moderados). *(Excepción: En formato `Story`, **NO** es necesario redactar copy; la celda se deja vacía o con `-` ya que las historias no admiten pie de foto)*. |
 | **J** | **Hashtags** | Etiquetas | Izquierda | `#Hashtag1 #Hashtag2` relevantes al nicho. |
 | **K** | **CTA** | Llamado a la acción | Izquierda | Cierre comercial o derivación a WhatsApp / Web. |
 | **L** | **Estado** | **Selector Desplegable** | Centro | **Flujo Editorial:** `Pendiente`, `Chequeado`, `Aprobado`, `Rechazado`, `Publicado`. *(Default: `Pendiente`)*. |
@@ -67,7 +67,10 @@ Cuando se procesa un cliente nuevo con una hoja en blanco, el script de sincroni
 1. Priorizar requerimientos explícitos del cliente.
 2. Completar la cuota mensual con propuestas de valor basadas en catálogo y benchmarking.
 3. **Uso de Efemérides (Fallback):** Usar efemérides únicamente como sugerencia secundaria cuando falten temas técnicos o comerciales.
-4. Redactar respetando rigurosamente las **15 columnas oficiales**.
+4. **Directiva de Redacción por Formato:**
+   - *Feed (Carruseles, Placas Estáticas, Reels):* Redactar copy persuasivo completo con gancho, desarrollo y CTA.
+   - *Stories (Historias):* **NO redactar copy**. El campo de copy debe quedar vacío; toda la comunicación se define en la indicación visual (arte, titulares en placa y stickers interactivos).
+5. Redactar respetando rigurosamente las **15 columnas oficiales**.
 
 ### Paso 5: Generación de Notas Estratégicas al Pie
 Al final del archivo `.md`, incluir siempre:

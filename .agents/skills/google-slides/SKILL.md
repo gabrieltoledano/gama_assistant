@@ -44,16 +44,18 @@ Toda presentación de informe mensual para clientes debe componerse de las sigui
 
 ### 3. Diapositivas 3 a N: Detalle de Cada Pieza Gráfica
 Diseño dividido en 2 columnas:
-- **Columna Izquierda (Visual / Mockup):**
-  - **Piezas Estáticas:** Imagen PNG en alta resolución (`3600000 x 3600000 EMU` / cuadrado 1:1).
-  - **Carruseles (2 placas):** 2 imágenes lado a lado (`1750000 x 1750000 EMU`).
-  - **Carruseles (4 placas):** Cuadrícula 2x2 (`1750000 x 1750000 EMU` cada placa).
+- **Columna Izquierda (Visual / Mockup / Placeholder):**
+  - **Piezas Estáticas:** Imagen PNG en alta resolución (`3,450,000 x 3,450,000 EMU` / cuadrado 1:1).
+  - **Carruseles (2 placas):** 2 imágenes lado a lado (`1,700,000 x 1,700,000 EMU` c/u).
+  - **Carruseles (4 placas):** Cuadrícula 2x2 (`1,700,000 x 1,700,000 EMU` c/u).
+  - **Stories (Formato Vertical 9:16):** Imagen vertical (`2,000,000 x 3,555,555 EMU` centrada en la columna).
+  - **Reels / Piezas Sin Asset Gráfico (Esperando Material):** Tarjeta contenedora institucional oscura con ícono/titular *"🎬 FORMATO REEL (VIDEO 9:16)"*, subtítulo descriptivo y badge visible *"⏳ ESTADO: ESPERANDO MATERIAL AUDIOVISUAL"*.
 - **Columna Derecha (Card de Información Editorial):**
   - Encabezado: Fecha sugerida, Pilar de contenido, Redes destino y Formato.
   - 🎯 **Gancho / Hook**
-  - 📝 **Copywriting Persuasivo Estructurado**
+  - 📝 **Copywriting Persuasivo Estructurado** *(Para publicaciones de Feed / Reels)* ó **Estructura Interactiva & Stickers** *(Para Stories: sin bloque de copy de texto, resaltando stickers, encuestas o enlaces)*.
   - 🏷️ **Hashtags Oficiales**
-  - 👉 **CTA Comercial** (WhatsApp, Sitio Web, Visita a local).
+  - 👉 **CTA Comercial** (WhatsApp, Bio, Sitio Web, Visita a local).
 
 ### 4. Diapositiva N+1: Estrategia de Historias (Stories)
 - Desglose de 2 secuencias de stories estratégicas (Story 1 a 4).
