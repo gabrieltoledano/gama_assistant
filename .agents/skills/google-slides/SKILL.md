@@ -27,6 +27,36 @@ Las operaciones sobre Google Slides y Google Drive se realizan mediante **OAuth2
 
 ---
 
+## 📁 Estándar Oficial de Carpetas & Nomenclatura en Google Drive
+
+Toda presentación y asset visual de Marketing debe estructurarse obligatoriamente bajo la siguiente jerarquía dentro de Google Drive:
+
+- **Carpeta Raíz de Marketing (Drive):** `https://drive.google.com/open?id=18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH&usp=drive_fs` (ID: `18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH`).
+- **Estructura de Directorios:**
+  ```text
+  📁 [Carpeta Raíz Marketing (ID: 18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH)]
+  └── 📁 {CLIENTE} (Ej: Rapa)
+      └── 📁 {YYYY}-{MM} (Ej: 2026-09)
+          ├── 📊 {CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides (Ej: RAPA - Calendario Septiembre 2026 RRSS.gslides)
+          ├── 📁 {YYYY}-{MM}_{NUMERO DE PIEZA} (Ej: 2026-09_01/) -> Imagen/es o video/s de la pieza 01
+          ├── 📁 {YYYY}-{MM}_{NUMERO DE PIEZA} (Ej: 2026-09_02/) -> Imagen/es o video/s de la pieza 02
+          ├── 📁 {YYYY}-{MM}_{NUMERO DE PIEZA} (Ej: 2026-09_03/) -> ...
+          └── 📁 ...
+  ```
+
+### Reglas de Nomenclatura Obligatorias:
+1. **Documento de Google Slides:**
+   - Debe crearse dentro de la carpeta `{CLIENTE}/{YYYY}-{MM}` si no existe.
+   - Nomenclatura: `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides`
+   - *Ejemplo:* `RAPA - Calendario Septiembre 2026 RRSS.gslides`
+2. **Subcarpetas de Assets / Piezas Gráficas:**
+   - Por defecto, los assets de cada pieza se ubican en subcarpetas dentro de la misma carpeta del mes `{YYYY}-{MM}`.
+   - Nomenclatura de subcarpeta: `{YYYY}-{MM}_{NUMERO DE PIEZA}`
+   - *Ejemplos:* `2026-09_01`, `2026-09_02`, `2026-09_03`...
+   - Adentro contendrán la/s imagen/es (PNG/JPG) o video/s correspondientes a esa publicación.
+
+---
+
 ## 🏛️ Estructura Estándar de la Presentación de Campaña
 
 Toda presentación de informe mensual para clientes debe componerse de las siguientes secciones estructuradas:
@@ -110,18 +140,19 @@ Para insertar imágenes alojadas en Google Drive dentro de Google Slides vía AP
 
 1. **Lectura de la Grilla Editorial:**
    Consultar el archivo `.output/Marketing/[Cliente]/[Cliente]_[Año]_[Mes].md`.
-2. **Localización de Assets Gráficos:**
-   Buscar la carpeta del mes en Drive (`Mi unidad/GamaDigital/Marketing/[Cliente]/[Año]-[Mes]`) y mapear los IDs de los archivos PNG por N° de pieza.
-3. **Generación Automatizada:**
-   Ejecutar el script generador de diapositivas en `.output/scripts/`:
-   ```bash
-   python .output/scripts/generate_rapa_slides.py
-   ```
-4. **Manejo de Errores y Limpieza Automática:**
-   - Validar siempre que los `shapeType` utilicen enums válidos de la API (`ROUND_RECTANGLE`, `RECTANGLE`, `TEXT_BOX`).
-   - Calcular dinámicamente los índices de texto (`textRange: {'type': 'FIXED_RANGE', 'startIndex': ..., 'endIndex': len(texto)}}`) para evitar discrepancias de longitud.
-   - En caso de error durante el `batchUpdate`, el script debe capturar la excepción y eliminar inmediatamente la presentación borrador creada para no generar archivos duplicados o versiones rotas en Google Drive.
-5. **Organización en Drive:**
-   Ubicar la presentación directamente dentro de la carpeta del mes correspondiente del cliente (`parents=[TARGET_FOLDER_ID]`).
-6. **Entrega:**
+2. **Localización y Mapeo de Assets Gráficos:**
+   - Ubicar la carpeta del cliente y del mes dentro de la raíz de Marketing (`ID: 18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH`):
+     `{CLIENTE}/{YYYY}-{MM}/` (Ej: `Rapa/2026-09/`).
+   - Mapear las subcarpetas de assets por pieza: `{YYYY}-{MM}_{NUMERO DE PIEZA}` (Ej: `2026-09_01`, `2026-09_02`, etc.) y extraer los IDs de Drive de las imágenes o videos.
+3. **Generación o Actualización de Presentación:**
+   - Buscar o crear el archivo `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides` dentro de `{CLIENTE}/{YYYY}-{MM}/`.
+   - Ejecutar el script generador de diapositivas en `.output/scripts/`:
+     ```bash
+     python .output/scripts/generate_rapa_slides.py
+     ```
+4. **Manejo de Errores, UTF-16 y Limpieza Automática:**
+   - Utilizar siempre `utf16_len()` y segmentación estructurada de textos para evitar desfases tipográficos producidos por emojis.
+   - Validar que los `shapeType` utilicen enums válidos de la API (`ROUND_RECTANGLE`, `RECTANGLE`, `TEXT_BOX`).
+   - En caso de error durante el `batchUpdate`, el script debe capturar la excepción y limpiar borradores inconsistentes.
+5. **Entrega:**
    Entregar el enlace directo en modo edición (`https://docs.google.com/presentation/d/[ID]/edit`) para revisión del cliente o equipo de cuentas.

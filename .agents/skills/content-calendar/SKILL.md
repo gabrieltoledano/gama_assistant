@@ -88,3 +88,11 @@ Al final del archivo `.md`, incluir siempre:
    python .output/scripts/sync_to_sheets.py <SPREADSHEET_ID_O_URL> .output/Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md Calendario
    ```
 2. El script volcará la estructura completa de 15 columnas, creará la pestaña si es un cliente nuevo, aplicará los estilos premium, configurará los dos selectores desplegables y el formato condicional por celda de forma totalmente desatendida.
+
+### Paso 8: Estructura de Assets y Google Slides en Google Drive
+1. **Jerarquía en Drive (Carpeta Raíz `ID: 18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH`):**
+   - Carpeta Cliente: `{CLIENTE}/`
+   - Carpeta Período: `{CLIENTE}/{YYYY}-{MM}/`
+   - Documento de Presentación: `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides`
+   - Subcarpetas de Assets: `{YYYY}-{MM}_{NUMERO DE PIEZA}/` (ej: `2026-09_01/`, `2026-09_02/`...).
+2. Consultar la habilidad [`google-slides`](file:///.agents/skills/google-slides/SKILL.md) para la generación automatizada de las diapositivas ejecutivas.

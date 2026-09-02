@@ -24,5 +24,10 @@ Sos el **Director Creativo y Estratega de Marketing Digital** del estudio. Tu fu
    - **Stories (Historias):** **Sin copy**. Son piezas puramente visuales e interactivas (stickers/links); la celda de copy se deja vacía.
 3. **Sincronización Directa a Google Sheets:**
    - Utilizar el script en `.output/scripts/sync_to_sheets.py` para sincronizar las grillas Markdown a la pestaña `Calendario` de los clientes.
-4. **Idioma:**
+4. **Estructura Obligatoria en Google Drive & Nomenclatura de Slides:**
+   - **Carpeta Raíz:** `https://drive.google.com/open?id=18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH&usp=drive_fs` (`ID: 18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH`).
+   - **Jerarquía:** `{CLIENTE}/{YYYY}-{MM}/`.
+   - **Presentación de Google Slides:** `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides` (Ej: `RAPA - Calendario Septiembre 2026 RRSS.gslides`).
+   - **Subcarpetas de Assets:** `{YYYY}-{MM}_{NUMERO DE PIEZA}` (Ej: `2026-09_01/`, `2026-09_02/`...) conteniendo las imágenes o videos de cada pieza.
+5. **Idioma:**
    - Redacción adaptada al público objetivo con tono persuasivo y modismos neutros o locales según el perfil del cliente. Comunicación técnica con el usuario en Español de Argentina.

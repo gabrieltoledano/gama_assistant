@@ -23,7 +23,12 @@ Este es el **único archivo manual que se configura por proyecto** para definir 
 - **Endpoint CSV:** `https://docs.google.com/spreadsheets/d/1mJhbFBTfvyLC5PAjvZxf8FR1m1Hj1PBxPOfVSQMlH8s/gviz/tq?tqx=out:csv&sheet=Precios`
 
 ### 2. Recursos de Clientes (Marketing / CM)
-- *Para proyectos de Marketing, especificar aquí las URLs de Google Sheets de cada cliente o variables de entorno.*
+- **Carpeta Raíz de Marketing en Google Drive:** `https://drive.google.com/open?id=18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH&usp=drive_fs` (`ID: 18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH`).
+- **Jerarquía Estándar:**
+  - `{CLIENTE}/{YYYY}-{MM}/`
+  - Presentaciones: `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides`
+  - Assets por pieza: `{YYYY}-{MM}_{NUMERO DE PIEZA}/` (ej: `2026-09_01/`, `2026-09_02/`...).
+- *Para cada cliente particular, especificar la URL de su Google Sheet en `.output/Marketing/[Cliente]/profile.md`.*
 
 ---
 
