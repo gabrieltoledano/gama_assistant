@@ -188,6 +188,7 @@ Para presupuestos mensuales de gestión de redes sociales. Muestra la propuesta 
 
 ## Reglas Adicionales
 
+- **Prohibido el uso de íconos y emojis:** Los presupuestos deben mantener un estilo formal, sobrio y limpio. No utilizar emojis ni íconos decorativos en títulos, subtítulos, ítems ni tablas.
 - **Cero persistencia de precios fijos en la skill:** Las tarifas y valores se consultan en tiempo real de la planilla de Google Sheets al presupuestar.
 - **Unidades x hora por defecto (H4 = 9):** Salvo que se indique otro valor en la solicitud, siempre asumir 9 unidades por hora como multiplicador base.
 - **Resolución estándar de piezas:** 1080x1350 px (4:5) para estáticas y carruseles; 1080x1920 px (9:16) para reels e historias.
@@ -198,3 +199,4 @@ Para presupuestos mensuales de gestión de redes sociales. Muestra la propuesta 
 - **Moneda:** Siempre Pesos Argentinos (ARS) formateados con punto de miles y `.-`.
 - **Vigencia:** 15 días corridos desde la emisión.
 - **No sobrescribir:** Presupuestos anteriores se conservan como historial.
+
