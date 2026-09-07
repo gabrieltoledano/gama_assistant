@@ -99,19 +99,17 @@ Para presupuestos de desarrollo web, apps, branding o proyectos por entregable.
 
 ## Propuesta Comercial
 
-| Concepto              | Detalle                                         |
-|-----------------------|-------------------------------------------------|
-| **Total**             | ${monto_formateado}.- (Pesos Argentinos)        |
-| **Tiempo estimado**   | {n} días hábiles                                |
-| **Forma de pago**     | 50% adelanto y saldo contra producto entregado  |
+| Concepto              | Detalle                                         | Total (ARS) |
+|:----------------------|:------------------------------------------------|:-----------:|
+| **{Nombre Servicio}** | {Detalle consolidado del servicio/entregable}   | **${monto_formateado}.-** |
 
 ---
 
-## Incluye
+## Alcance del Proyecto / Incluye
 
-- {Concepto incluido 1}
-- {Concepto incluido 2}
-- {Concepto incluido N}
+- {Concepto o módulo 1}
+- {Concepto o módulo 2}
+- {Concepto o módulo N}
 
 ---
 
@@ -125,7 +123,24 @@ Para presupuestos de desarrollo web, apps, branding o proyectos por entregable.
 
 ---
 
-> Presupuesto válido por 15 días corridos desde la fecha de emisión.
+## Condiciones Comerciales
+
+> - **Moneda:** Pesos Argentinos (ARS).  
+> - **Tiempo estimado de entrega:** {n} días hábiles.  
+> - **Forma de pago:** 50% de anticipo al inicio y 50% contra entrega final y publicación.  
+> - **Vigencia:** 15 días corridos desde la fecha de emisión ({yyyy-mm-dd}).
+
+---
+
+## 🔒 Uso Interno (Desglose de Horas y Costos de Producción)
+
+> *Apartado confidencial para control interno y asignación por área/rol (Tarifa base: ${tarifa_hora}/hora).*
+
+| Área / Tarea | Detalle de Tareas | Horas | Subtotal (ARS) |
+|:---|:---|:---:|:---:|
+| **1. {Área 1}** | {Detalle de tareas área 1} | {h1} hs | **${subtotal_1}.-** |
+| **2. {Área 2}** | {Detalle de tareas área 2} | {h2} hs | **${subtotal_2}.-** |
+| **Total General del Proyecto** | **{Nombre consolidado}** | **{h_totales} hs** | **${monto_total_formateado}.-** |
 ```
 
 ---
@@ -147,11 +162,6 @@ Para presupuestos mensuales de gestión de redes sociales. Muestra la propuesta 
 | :--- | :--- | :---: |
 | **{Nombre del Plan}** | {x} Estáticas + {y} Carruseles + {z} Reels | **${total_unificado}.-** |
 
-> **Condiciones comerciales:**  
-> - **Moneda:** Pesos Argentinos (ARS).  
-> - **Plataformas incluidas:** Publicación simultánea en Instagram y Facebook.  
-> - **Forma de pago:** 50% de anticipo al inicio del ciclo y 50% restante contra entrega y cierre del cronograma mensual.
-
 ---
 
 ## Incluye
@@ -169,7 +179,12 @@ Para presupuestos mensuales de gestión de redes sociales. Muestra la propuesta 
 
 ---
 
-> Presupuesto válido por 15 días corridos desde la fecha de emisión.
+## Condiciones Comerciales
+
+> - **Moneda:** Pesos Argentinos (ARS).  
+> - **Plataformas incluidas:** Publicación simultánea en Instagram y Facebook.  
+> - **Forma de pago:** 50% de anticipo al inicio del ciclo y 50% restante contra entrega y cierre del cronograma mensual.  
+> - **Vigencia:** 15 días corridos desde la fecha de emisión ({yyyy-mm-dd}).
 
 ---
 
