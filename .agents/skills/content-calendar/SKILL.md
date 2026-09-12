@@ -94,5 +94,7 @@ Al final del archivo `.md`, incluir siempre:
    - Carpeta Cliente: `{CLIENTE}/`
    - Carpeta Período: `{CLIENTE}/{YYYY}-{MM}/`
    - Documento de Presentación: `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides`
-   - Subcarpetas de Assets: `{YYYY}-{MM}_{NUMERO DE PIEZA}/` (ej: `2026-09_01/`, `2026-09_02/`...).
+   - Subcarpetas de Piezas: `{YYYY}-{MM}_{NUMERO DE PIEZA}/` (ej: `2026-09_01/`, `2026-09_02/`...).
+   - **Subcarpeta de Versión Obligatoria:** `v{NNN}/` (ej: `v001/`, `v002/`...).
+   - **Regla de Selección:** Al armar Google Slides se toma siempre por defecto la versión más reciente (`vNNN` más alto).
 2. Consultar la habilidad [`google-slides`](file:///.agents/skills/google-slides/SKILL.md) para la generación automatizada de las diapositivas ejecutivas.

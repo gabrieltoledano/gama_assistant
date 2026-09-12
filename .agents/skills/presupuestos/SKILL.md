@@ -60,7 +60,21 @@ Todos los presupuestos se almacenan en:
 3. **Tipo de Servicio:**
    - Desarrollo Web / Landing / Tienda / Elearning / Mantenimiento / Branding.
    - Community Manager / Redes Sociales.
-4. **Criterios por defecto para Redes Sociales:**
+4. **Tareas Estándar en Desarrollos Web y Actualizaciones:**
+   - **Proyectos Nuevos ("Fin de Proyecto"):** Aplica cuando se desarrolla un sitio completo o plataforma de cero. Incluyen de manera estandarizada:
+     - *SEO Básico:* Configuración de títulos, meta-descripciones, jerarquía H1-H3, sitemap.xml y robots.txt.
+     - *Plugins de seguridad, operativos y performance:* (En WordPress) Firewalls/seguridad básica, compresión de caché, optimización de assets.
+     - *Configuraciones básicas:* Backups automáticos, envío SMTP/correo transaccional, Google Tag Manager (GTM) para instrumentación y medición de eventos/acciones clave (conversiones, compras, clics en WhatsApp/contacto), Google Analytics 4, botón de WhatsApp flotante si aplica.
+     - *Actualizaciones:* Motor CMS, plugins y temas actualizados a versiones estables.
+   - **Páginas Nuevas en Sitios Existentes (WordPress u otro CMS):** Aplica cuando se incorpora una nueva página, landing interna o sección dentro de una web ya instalada y operativa:
+     - **No aplica** setup inicial del CMS, instalación de entorno, configuración de servidor ni el paquete integral de "Fin de Proyecto" global (backups completos de servidor, SMTP general, seguridad global).
+     - El alcance se focaliza estrictamente en la maquetación, desarrollo de los componentes/módulos específicos solicitados (sliders, carruseles, bloques de texto) y su correcta visualización responsive dentro del tema y estructura existente, ahorrando tiempos y costos de setup.
+   - **Proyectos de Actualización / Optimización:** Se aplican tareas de mantenimiento y relevamiento:
+     - Auditoría y puesta a punto de lo existente; si falta alguna configuración base esencial del "Fin de Proyecto" y aplica al caso, se releva y se subsana.
+   - **Criterios según Plataforma Tecnológica:**
+     - *WordPress / Custom:* Permite control total (plugins, SMTP, seguridad de servidor, performance profunda, backups).
+     - *Tiendanube / Plataformas SaaS:* Se aplican únicamente las optimizaciones que la plataforma técnica permite (SEO on-page en campos nativos, integración de GTM / píxeles en panel o plantillas con eventos disponibles, ajustes HTML/CSS sobre plantillas, compresión previa de assets).
+5. **Criterios por defecto para Redes Sociales:**
    - **Mix Variado:** Mayoría **Estáticas**, luego **Carruseles**, y menor medida **Videos/Reels**:
      - *4 contenidos/mes:* 2 Estáticas + 1 Carrusel + 1 Reel
      - *6 contenidos/mes:* 3 Estáticas + 2 Carruseles + 1 Reel
@@ -69,7 +83,7 @@ Todos los presupuestos se almacenan en:
    - **Resolución estándar:** Publicaciones estáticas y carruseles en **1080x1350 px (4:5)**. Reels/Videos en **1080x1920 px (9:16)**.
    - **Plataformas base:** Instagram + Facebook (Meta Suite).
    - **Redes adicionales:** Si se solicita LinkedIn, TikTok, X, etc., agregar **0.25 hs** por pieza/red al área de CM.
-5. **Forma de pago por defecto:** `50% adelanto y saldo contra producto entregado`.
+6. **Forma de pago por defecto:** `50% adelanto y saldo contra producto entregado`.
 
 ### Paso 2: Lectura en Tiempo Real de la Planilla
 Ejecutar la lectura del CSV de la pestaña `Precios` para obtener el valor vigente de la unidad (H2), valor hora (H6) y los precios de la Columna E para los conceptos requeridos.
@@ -99,9 +113,9 @@ Para presupuestos de desarrollo web, apps, branding o proyectos por entregable.
 
 ## Propuesta Comercial
 
-| Concepto              | Detalle                                         | Total (ARS) |
-|:----------------------|:------------------------------------------------|:-----------:|
-| **{Nombre Servicio}** | {Detalle consolidado del servicio/entregable}   | **${monto_formateado}.-** |
+| Concepto | Total (ARS) |
+| :--- | :---: |
+| **{Nombre Servicio}** | **${monto_formateado}.-** |
 
 ---
 
@@ -206,12 +220,16 @@ Para presupuestos mensuales de gestión de redes sociales. Muestra la propuesta 
 - **Prohibido el uso de íconos y emojis:** Los presupuestos deben mantener un estilo formal, sobrio y limpio. No utilizar emojis ni íconos decorativos en títulos, subtítulos, ítems ni tablas.
 - **Cero persistencia de precios fijos en la skill:** Las tarifas y valores se consultan en tiempo real de la planilla de Google Sheets al presupuestar.
 - **Unidades x hora por defecto (H4 = 9):** Salvo que se indique otro valor en la solicitud, siempre asumir 9 unidades por hora como multiplicador base.
-- **Resolución estándar de piezas:** 1080x1350 px (4:5) para estáticas y carruseles; 1080x1920 px (9:16) para reels e historias.
+- **Estructura limpia de Propuesta Comercial (solo Concepto y Total):** La tabla de propuesta comercial no debe incluir columna de detalle del servicio para evitar recargar visualmente la tabla o exigir demasiado espacio. Solo debe contener las columnas `Concepto` y `Total (ARS)`. Todo el detalle y la explicación exhaustiva de los conceptos se despliega estructuradamente en la sección siguiente de `Alcance del Proyecto / Incluye`, asegurando desplegar todos los conceptos cotizados.
+- **Alcances basados en conceptos funcionales y técnicos (sin invenciones creativas ni copys tentativos):** Las descripciones del alcance deben regirse por especificaciones funcionales, técnicas, módulos y requerimientos estructurales objetivos (ej: "Módulo de introducción institucional y contexto del aniversario", "Carrusel interactivo de premios", etc.). Se prohíbe incluir textos literales específicos, claims publicitarios o invenciones creativas no validadas que puedan comprometer la comunicación o resultar arriesgadas sin conocer el contexto profundo del cliente.
+- **Páginas Nuevas en Sitios Existentes (WordPress u otros CMS):** Si el proyecto consiste en crear una o más páginas dentro de un sitio web ya operativo, no cotizar setup de CMS, configuración de servidor ni el paquete integral de "Fin de Proyecto" global (backups completos, SMTP general, seguridad global). Se cotiza puntualmente la maquetación, integración de módulos y componentes requeridos en la página, ahorrando procesos y costos innecesarios.
+- **Resolución estándar de piezas (CM):** 1080x1350 px (4:5) para estáticas y carruseles; 1080x1920 px (9:16) para reels e historias.
 - **Redes base y adicionales:** Base Meta (Instagram + Facebook). Redes adicionales agregan 0.25 hs por pieza/red al área de CM.
 - **Precio unificado al cliente:** La propuesta comercial muestra montos finales integrados.
-- **Apartado Uso Interno obligatorio en CM:** Refleja la división exacta entre el CM y el Diseñador/Editor.
+- **Apartado Uso Interno obligatorio:** Refleja la división exacta de horas y costos de producción.
 - **Redondeo en decenas de miles:** Importes comerciales y subtotales internos redondeados coherentemente a decenas de miles.
 - **Moneda:** Siempre Pesos Argentinos (ARS) formateados con punto de miles y `.-`.
 - **Vigencia:** 15 días corridos desde la emisión.
 - **No sobrescribir:** Presupuestos anteriores se conservan como historial.
+
 

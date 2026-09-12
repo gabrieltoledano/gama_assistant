@@ -31,29 +31,38 @@ Las operaciones sobre Google Slides y Google Drive se realizan mediante **OAuth2
 
 Toda presentación y asset visual de Marketing debe estructurarse obligatoriamente bajo la siguiente jerarquía dentro de Google Drive:
 
-- **Carpeta Raíz de Marketing (Drive):** `https://drive.google.com/open?id=18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH&usp=drive_fs` (ID: `18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH`).
-- **Estructura de Directorios:**
+- **Ruta Absoluta en Drive:** `Mi unidad/GamaDigital/Marketing/{CLIENTE}/{YYYY}-{MM}/` (o `G:\Mi unidad\GamaDigital\Marketing\{CLIENTE}\{YYYY}-{MM}\`)
+- **Carpeta Raíz de Marketing (Drive ID):** `18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH` (`https://drive.google.com/open?id=18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH&usp=drive_fs`).
+- **Estructura de Directorios por Cliente, Período, Pieza y Versión:**
   ```text
-  📁 [Carpeta Raíz Marketing (ID: 18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH)]
-  └── 📁 {CLIENTE} (Ej: Rapa)
-      └── 📁 {YYYY}-{MM} (Ej: 2026-09)
+  📁 Mi unidad/GamaDigital/Marketing/ (ID: 18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH)
+  └── 📁 {CLIENTE} (Ej: Rapa - ID: 1yhIwHJ-2bjkvntIAfWVSaUmsOPsaWdWW)
+      └── 📁 {YYYY}-{MM} (Ej: 2026-09 - ID: 1zmFfxQWxzx2HhoW8otCoq8UKZl1ciQKW)
           ├── 📊 {CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides (Ej: RAPA - Calendario Septiembre 2026 RRSS.gslides)
-          ├── 📁 {YYYY}-{MM}_{NUMERO DE PIEZA} (Ej: 2026-09_01/) -> Imagen/es o video/s de la pieza 01
-          ├── 📁 {YYYY}-{MM}_{NUMERO DE PIEZA} (Ej: 2026-09_02/) -> Imagen/es o video/s de la pieza 02
-          ├── 📁 {YYYY}-{MM}_{NUMERO DE PIEZA} (Ej: 2026-09_03/) -> ...
+          ├── 📁 {YYYY}-{MM}_{NUMERO DE PIEZA} (Ej: 2026-09_01/)
+          │   └── 📁 v{VERSION} (Ej: v001/) -> Imagen/es o video/s de la pieza 01 versión 1
+          ├── 📁 {YYYY}-{MM}_{NUMERO DE PIEZA} (Ej: 2026-09_02/)
+          │   ├── 📁 v001/ -> Versión anterior
+          │   └── 📁 v002/ -> Última versión disponible (utilizada para armar slides)
+          ├── 📁 {YYYY}-{MM}_{NUMERO DE PIEZA} (Ej: 2026-09_03/)
+          │   └── 📁 v001/
           └── 📁 ...
   ```
 
-### Reglas de Nomenclatura Obligatorias:
-1. **Documento de Google Slides:**
-   - Debe crearse dentro de la carpeta `{CLIENTE}/{YYYY}-{MM}` si no existe.
-   - Nomenclatura: `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides`
+### Reglas de Ubicación, Versionado y Nomenclatura Obligatorias:
+1. **Ubicación de la Presentación de Google Slides:**
+   - Debe guardarse **exclusivamente dentro de la carpeta del período correspondiente**: `{CLIENTE}/{YYYY}-{MM}/` (ej: `Rapa/2026-09/`).
+   - Nomenclatura del archivo: `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides`
    - *Ejemplo:* `RAPA - Calendario Septiembre 2026 RRSS.gslides`
-2. **Subcarpetas de Assets / Piezas Gráficas:**
-   - Por defecto, los assets de cada pieza se ubican en subcarpetas dentro de la misma carpeta del mes `{YYYY}-{MM}`.
-   - Nomenclatura de subcarpeta: `{YYYY}-{MM}_{NUMERO DE PIEZA}`
-   - *Ejemplos:* `2026-09_01`, `2026-09_02`, `2026-09_03`...
-   - Adentro contendrán la/s imagen/es (PNG/JPG) o video/s correspondientes a esa publicación.
+2. **Registro Obligatorio en el Markdown del Mes:**
+   - En el encabezado del archivo `.output/Marketing/[Cliente]/[Cliente]_[Año]_[Mes].md` debe figurar siempre:
+     - El enlace directo de edición a la presentación (`https://docs.google.com/presentation/d/[ID]/edit`).
+     - La ruta completa en Google Drive y el ID de la carpeta contenedora del mes.
+3. **Subcarpetas de Piezas y Versionado (`vNNN`):**
+   - La penúltima carpeta corresponde a la fecha y número de pieza: `{YYYY}-{MM}_{NUMERO DE PIEZA}` (ej: `2026-09_02/`).
+   - **Subcarpeta de Versión Obligatoria:** Dentro de cada carpeta de pieza se organizan subcarpetas de versión con formato `v{NNN}` (ej: `v001/`, `v002/`, `v003/`).
+   - **Regla de Selección Automática en Google Slides:** Al generar o actualizar la presentación de Google Slides, **se debe seleccionar SIEMPRE la última versión disponible** (la subcarpeta `vNNN` con el número más alto) de cada pieza, salvo que el usuario especifique explícitamente utilizar una versión anterior.
+   - Adentro contendrán la/s imagen/es (PNG/JPG) o video/s finales de esa versión.
 
 ---
 
@@ -143,7 +152,8 @@ Para insertar imágenes alojadas en Google Drive dentro de Google Slides vía AP
 2. **Localización y Mapeo de Assets Gráficos:**
    - Ubicar la carpeta del cliente y del mes dentro de la raíz de Marketing (`ID: 18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH`):
      `{CLIENTE}/{YYYY}-{MM}/` (Ej: `Rapa/2026-09/`).
-   - Mapear las subcarpetas de assets por pieza: `{YYYY}-{MM}_{NUMERO DE PIEZA}` (Ej: `2026-09_01`, `2026-09_02`, etc.) y extraer los IDs de Drive de las imágenes o videos.
+   - Ubicar la subcarpeta de cada pieza: `{YYYY}-{MM}_{NUMERO DE PIEZA}/` (Ej: `2026-09_01/`, `2026-09_02/`).
+   - **Selección de Versión:** Inspeccionar las subcarpetas `vNNN/` (ej: `v001/`, `v002/`) y seleccionar **automáticamente la última versión disponible** (la de mayor numeración), salvo indicación en contrario. Extraer los IDs de Drive de sus imágenes/videos.
 3. **Generación o Actualización de Presentación:**
    - Buscar o crear el archivo `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides` dentro de `{CLIENTE}/{YYYY}-{MM}/`.
    - Ejecutar el script generador de diapositivas en `.output/scripts/`:
