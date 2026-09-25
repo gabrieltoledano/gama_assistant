@@ -51,6 +51,7 @@ Según el pedido del usuario, el Orquestador activa el rol correspondiente ubica
 - 🧰 **Write Docs:** [write-docs](file:///.agents/skills/write-docs/SKILL.md) — Documentación técnica viva en `.output/docs/`.
 - 🧰 **Update History:** [update-history](file:///.agents/skills/update-history/SKILL.md) — Registro en `.output/history/`.
 - 🧰 **Token Saver:** [token-saver](file:///.agents/skills/token-saver/SKILL.md) — Optimización de consumo de contexto.
+- 🧰 **Marketing QA:** [marketing-qa](file:///.agents/skills/marketing-qa/SKILL.md) — Auditoría y control de calidad editorial de calendarios de marketing.
 - 🧰 **Google Slides:** [google-slides](file:///.agents/skills/google-slides/SKILL.md) — Generación automatizada de informes visuales y presentaciones de campañas en Google Slides.
 - 🧰 **Markdown to PDF:** [md-to-pdf](file:///.agents/skills/md-to-pdf/SKILL.md) — Compilación y generación de PDFs ejecutivos a partir de archivos Markdown bajo demanda.
 
