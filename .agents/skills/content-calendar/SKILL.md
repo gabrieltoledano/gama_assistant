@@ -1,144 +1,89 @@
 ---
 name: content-calendar
-description: Procedimiento para diseñar calendarios de contenido editorial basados en el perfil del cliente (profile.md), análisis de competencia y tendencias del rubro, persistencia exclusiva en Markdown (.md) y aprovisionamiento / sincronización automatizada a Google Sheets con validaciones de datos y estilos condicionales.
+description: Procedimiento para planificar, auditar y gestionar calendarios de contenido editorial de redes sociales con persistencia y fuente de la verdad EXCLUSIVA en Google Sheets (pestañas Cal MM-YY), edición quirúrgica celda por celda y regla estricta de criterio de redacción.
 ---
 
 # Skill: Content Calendar (Planificación Editorial y Social Media)
 
-## Objetivo
-Estructurar la grilla mensual de publicaciones respetando la cuota, desglose de formatos y tono de voz definidos en `.output/Marketing/[NombreCliente]/profile.md`, investigando la competencia y tendencias del mercado, guardando el resultado localmente **exclusivamente en formato Markdown (`.md`)** y aprovisionando/sincronizando automáticamente la tabla por API a la pestaña `Calendario` de Google Sheets (incluso si la planilla del cliente está totalmente en blanco).
+## 👑 Ley Fundamental: Google Sheets es la ÚNICA Fuente de la Verdad (Palabra Santa)
+
+1. **PROHIBICIÓN TOTAL DE CALENDARIOS LOCALES EN MARKDOWN (`.md`):**
+   - **No existen ni deben crearse archivos de calendario `.md` locales** en ninguna carpeta del proyecto.
+   - En el disco local (`.output/Marketing/[Cliente]/`) únicamente persisten:
+     - `profile.md`: Parámetros contractuales, URL del Google Sheet, accesos y tono de voz del cliente.
+     - `assets/`: Imágenes, despieces, mockups y recursos gráficos generados localmente.
+   - **Toda la información del calendario vive exclusivamente en la nube dentro del Google Sheet del cliente.**
+
+2. **MODIFICACIONES QUIRÚRGICAS (SOLO LAS CELDAS QUE COMPETEN AL PEDIDO):**
+   - **Quien manda es el Google Sheet.**
+   - Al realizar un ajuste, corrección o actualización, **SOLO se modifica la celda o conjunto exacto de celdas solicitadas por el usuario** (ej: Celda `G6` para la indicación visual de la pieza 05).
+   - **PROHIBICIÓN ABSOLUTA:**
+     - 🚫 **NUNCA** ejecutar borrados completos de pestaña (`worksheet.clear()`).
+     - 🚫 **NUNCA** sobreescribir la hoja entera ni volcar datos masivos que pisen columnas no involucradas.
+     - 🚫 **NUNCA** alterar estados (`Estado`, `Estado de Diseño`), enlaces colocados (`Link Recurso Drive`, `Link Publicación`) u observaciones ya registradas, salvo que el usuario ordene expresamente modificar ese campo puntual.
+
+3. **REGLA DE ORO DE CRITERIO DE REDACCIÓN (3 Pasos Estrictos ante Pedidos del Cliente):**
+   Al definir o redactar cualquier titular, gancho o indicación basada en un requerimiento del cliente:
+   - **Paso 1:** Si tal como la sugiere el cliente está bien redactada, **se usa esa frase exacta**.
+   - **Paso 2:** Si no está del todo bien redactada y se puede salvar modificándola lo menos posible, **se aplica ese cambio mínimo indispensable**.
+   - **Paso 3:** Si no tiene solución de corrección menor, **se crea otra frase de reemplazo manteniendo fielmente el espíritu y términos que quiso expresar el cliente**.
+4. **USO OBLIGATORIO DE BAJADAS DE LÍNEA EN TEXTOS LARGOS (LEGIBILIDAD):**
+   - En celdas con textos extensos o estructurados (especialmente **Columna G - Indicación Visual / Arte** y **Columna I - Copy**), es **obligatorio aplicar saltos de renglón (`\n` o `Alt+Enter`)**:
+     - **En Indicación Visual / Carruseles:** Separar nítidamente cada lámina (`Slide 1:\n...`, `Slide 2:\n...`, `Slide 3:\n...`).
+     - **En Copys persuasivos:** Separar párrafos (`\n\n`) y estructurar los ítems/viñetas en renglones individuales (`\n1️⃣ ...\n2️⃣ ...`).
+     - 🚫 **Prohibido compactar textos largos en bloques continuos sin saltos de línea.** Todas las celdas deben formatearse con ajuste de texto (*wrap text*) para una lectura limpia y cómoda.
 
 ---
 
-## 🏛️ Estándar Oficial de la Grilla (16 Campos Obligatorios)
+## 🏛️ Estándar Oficial de la Grilla (16 Campos Obligatorios en Google Sheets)
 
-Toda planificación debe contemplar estrictamente estos 16 campos normalizados:
+Toda pestaña mensual de calendario (`Cal MM-YY`) se estructura estrictamente en 16 columnas:
 
-| # | Campo | Tipo / Comportamiento | Alineación Sheets | Valores Permitidos / Descripción |
-| :---: | :--- | :--- | :---: | :--- |
-| **A** | **ID** | Texto corto | Centro | `01`, `02`, `03`... (sin negritas ni asteriscos). |
-| **B** | **Fecha Sugerida** | Fecha | Centro | Formato `DD/MM/YYYY`. |
-| **C** | **Red Social** | Texto | Izquierda | Plataformas destino (ej: `Instagram, Facebook, LinkedIn`). |
-| **D** | **Formato** | Categoría | Centro | `Carrusel Técnico`, `Placa Estática`, `Video Reel`, `Story`. |
-| **E** | **Pilar de Contenido** | Categoría | Centro | `Producto / Venta`, `Educativo / Técnico`, `Institucional`, etc. |
-| **F** | **Origen** | Categoría | Centro | `Requerimiento Cliente`, `Benchmarking`, `Rotación Catálogo`, `Efeméride`. |
-| **G** | **Indicación Visual / Arte** | Instrucción técnica | Izquierda | Guía para el diseñador (composición, elementos visuales, portada, slides). |
-| **H** | **Gancho (Hook)** | Texto persuasivo | Izquierda | Titular o primeros 3 segundos de impacto. |
-| **I** | **Copy** | Texto enriquecido | Izquierda | Redacción persuasiva estructurada (sin `<br>`, con emojis moderados). *(Excepción: En formato `Story`, **NO** es necesario redactar copy; el campo se deja con `-` ya que las historias no admiten pie de foto)*. |
-| **J** | **CTA** | Llamado a la acción | Izquierda | Cierre comercial o derivación a WhatsApp / Web. |
-| **K** | **Hashtags** | Etiquetas | Izquierda | `#Hashtag1 #Hashtag2` relevantes al nicho. |
-| **L** | **Estado** | **Selector Desplegable + Color Condicional** | Centro | **Flujo Editorial:**<br>• `Aprobado` / `Publicado` 🟢 (*Verde menta/pastel #D9F2D9 / texto verde #1B7228 - **Unificado con Realizado** para validar aprobación visual inmediata*)<br>• `Chequeado` 🟣 (*Lila pastel #F3E8FF / texto violeta #6B21A8*)<br>• `Rechequear` 🟠 (*Naranja pastel #FFE4D6 / texto naranja #C2410C*)<br>• `Pendiente` 🟡 (*Amarillo pastel #FEF0CB / texto dorado #95680A*)<br>• `Rechazado` 🔴 (*Rosa/Rojo pastel #FDE1E1 / texto rojo #B91C1C*) |
-| **M** | **Estado de Diseño** | **Selector Desplegable + Color Condicional** | Centro | **Producción Gráfica:**<br>• `Realizado` 🟢 (*Fondo verde pastel #D9F2D9 / texto verde #1B7228 - **Unificado con Aprobado***)<br>• `Pendiente` 🟡 (*Fondo amarillo pastel #FEF0CB*)<br>• `Trabado` 🔴 (*Fondo rojo pastel #FCD7D7*) |
-| **N** | **Link Recurso Drive** | Enlace / Texto | Centro | `-` por defecto hasta que el diseñador adjunte el asset. |
-| **O** | **Link Publicación** | Enlace / Texto | Centro | `-` por defecto hasta que el CM publique la pieza. |
-| **P** | **Observaciones** | Texto libre / Tracking | Izquierda | Registro y tracking de cambios de la pieza (ej: `"Pieza modificada: ajuste a reposición de stock"`, `"Pieza en reemplazo de..."`). Si no hay cambios, colocar `-`. |
-
----
-
-### 📄 Formato de Persistencia en Markdown (`.md`) — Tarjetas / Bloques por Renglón
-
-Para evitar tablas sobrecargadas con scroll horizontal en Markdown, **los archivos `.md` locales se confeccionan exclusivamente en formato de bloque/tarjeta vertical por cada publicación**, separadas por `---`:
-
-```markdown
-### 📌 Publicación [ID] ([DD/MM/YYYY]) - [Formato]
-- **ID:** 01
-- **Fecha Sugerida:** 09/09/2026
-- **Red Social:** Instagram, Facebook, LinkedIn
-- **Formato:** Carrusel Técnico
-- **Pilar de Contenido:** Producto / Venta
-- **Origen:** Requerimiento Cliente
-- **Indicación Visual / Arte:** Instrucciones para diseño gráfico.
-- **Gancho (Hook):** Titular o gancho persuasivo.
-- **Copy:** Texto persuasivo completo (o '-' en caso de Stories).
-- **CTA:** Llamado a la acción.
-- **Hashtags:** #Hashtag1 #Hashtag2
-- **Estado:** Pendiente
-- **Estado de Diseño:** Pendiente
-- **Link Recurso Drive:** -
-- **Link Publicación:** -
-- **Observaciones:** -
-
----
-```
-
-*(Nota: El script `.output/scripts/sync_to_sheets.py` lee este formato de tarjetas y lo convierte automáticamente a la tabla de 16 columnas en Google Sheets).*
-
-## 🎨 Comportamiento y Aprovisionamiento Automático en Google Sheets
-
-Cuando se procesa un cliente nuevo con una hoja en blanco, el script de sincronización (`.output/scripts/sync_to_sheets.py`) aprovisiona y configura automáticamente:
-1. **Creación de Pestaña:** Crea la pestaña `Calendario` si no existe.
-2. **Encabezado Institucional:** Fila 1 con fondo azul marino (`#1B365D`), texto blanco en negrita `Roboto 11pt`, centrado y fila congelada (*freeze header*).
-3. **Zebra Striping:** Filas alternadas con fondo sutil `#F8FAFC` para máxima legibilidad.
-4. **Data Validation (Menús Desplegables Nativos):**
-   - **Columna L (`Estado`):** Lista con `Pendiente, Chequeado, Rechequear, Aprobado, Rechazado, Publicado`.
-   - **Columna M (`Estado de Diseño`):** Lista con `Pendiente, Realizado, Trabado`.
-5. **Formato Condicional Exclusivo por Celda (Verde Unificado para Estado y Diseño):**
-   - **Columna L (`Estado` / rango `L2:L`):**
-     - `Aprobado` 🟢 Fondo `#D9F2D9` (Verde suave) / Texto `#1B7228` *(Unificado con Realizado)*
-     - `Publicado` 🟢 Fondo `#D9F2D9` (Verde suave) / Texto `#1B7228`
-     - `Chequeado` 🟣 Fondo `#F3E8FF` (Lila suave) / Texto `#6B21A8`
-     - `Rechequear` 🟠 Fondo `#FFE4D6` (Naranja pastel) / Texto `#C2410C`
-     - `Pendiente` 🟡 Fondo `#FEF0CB` (Amarillo pastel) / Texto `#95680A`
-     - `Rechazado` 🔴 Fondo `#FDE1E1` (Rosa/Rojo pastel) / Texto `#B91C1C`
-   - **Columna M (`Estado de Diseño` / rango `M2:M`):**
-     - `Realizado` 🟢 Fondo `#D9F2D9` (Verde suave) / Texto `#1B7228` *(Unificado con Aprobado)*
-     - `Trabado` 🔴 Fondo `#FCD7D7` (Rojo suave) / Texto `#BD1E1E`
-     - `Pendiente` 🟡 Fondo `#FEF0CB` (Amarillo pastel) / Texto `#95680A`
-6. **Auto-Resize:** Ajuste inteligente de anchos de columna para evitar textos truncados.
+| # | Col | Campo | Tipo | Alineación | Valores Permitidos / Descripción |
+| :-: | :-: | :--- | :--- | :-: | :--- |
+| **1** | **A** | **ID** | Texto | Centro | `01`, `02`, `03`... (sin negritas). |
+| **2** | **B** | **Fecha Sugerida** | Fecha | Centro | Formato `DD/MM/YYYY`. |
+| **3** | **C** | **Red Social** | Texto | Izquierda | Plataformas destino (ej: `Instagram, Facebook`). |
+| **4** | **D** | **Formato** | Categoría | Centro | `Carrusel Técnico`, `Placa Estática`, `Video Reel`, `Story`. |
+| **5** | **E** | **Pilar de Contenido** | Categoría | Centro | `Producto / Venta`, `Educativo / Técnico`, `Institucional`, etc. |
+| **6** | **F** | **Origen** | Categoría | Centro | `Requerimiento Cliente`, `Benchmarking`, `Rotación Catálogo`, `Efeméride`. |
+| **7** | **G** | **Indicación Visual / Arte** | Instrucción técnica | Izquierda | Guía para el diseñador (composición, elementos visuales, portada, slides). El texto principal debe identificar inequívocamente el producto/tema sin textos ambiguos. |
+| **8** | **H** | **Gancho (Hook)** | Texto persuasivo | Izquierda | Titular o primeros 3 segundos de impacto. |
+| **9** | **I** | **Copy** | Texto enriquecido | Izquierda | Redacción persuasiva estructurada (en formato `Story`, se coloca `-`). |
+| **10** | **J** | **CTA** | Llamado a la acción | Izquierda | Cierre comercial o derivación a WhatsApp / Bio. |
+| **11** | **K** | **Hashtags** | Etiquetas | Izquierda | `#Hashtag1 #Hashtag2` relevantes al nicho. |
+| **12** | **L** | **Estado** | **Selector Desplegable** | Centro | `Pendiente` 🟡, `Chequeado` 🟣, `Rechequear` 🟠, `Aprobado` 🟢, `Rechazado` 🔴, `Publicado` 🟢. |
+| **13** | **M** | **Estado de Diseño** | **Selector Desplegable** | Centro | `Pendiente` 🟡, `Realizado` 🟢, `Trabado` 🔴. |
+| **14** | **N** | **Link Recurso Drive** | Enlace / Texto | Centro | Link al asset en Google Drive. `-` por defecto. **INMUTABLE si ya fue cargado.** |
+| **15** | **O** | **Link Publicación** | Enlace / Texto | Centro | URL del post publicado. `-` por defecto. **INMUTABLE si ya fue cargado.** |
+| **16** | **P** | **Observaciones** | Texto libre | Izquierda | Tracking de cambios o notas específicas. `-` por defecto. |
 
 ---
 
-## 📋 Instrucciones de Procedimiento Paso a Paso
+## 🎨 Convenciones de Pestañas Mensuales en Google Sheets
 
-### Paso 1: Onboarding del Cliente o Lectura de Perfil (`.output/Marketing/[Cliente]/profile.md`)
-1. Si el cliente es nuevo: Crear `.output/Marketing/[NombreCliente]/profile.md` con su URL de Google Sheet, cuota mensual, formatos acordados, tono de voz y accesos.
-2. Si ya existe: Consultar `profile.md` y verificar recursos en la pestaña `Recursos` de su Google Sheet (si existen columnas de *CTA* o *Efemérides*).
+1. **Nomenclatura Obligatoria:** `Cal MM-YY` (Ej: `Cal 09-26` para Septiembre 2026, `Cal 10-26` para Octubre 2026).
+2. **Creación de Nuevo Mes:**
+   - Si la pestaña no existe, se crea con fila 1 congelada, fondo azul marino institucional (`#1B365D`), texto blanco en negrita, ancho de columnas autoajustado y validaciones de dropdown en columnas L y M.
+   - Las filas de contenido se insertan directamente en el Sheet.
+3. **Consulta / Lectura:**
+   - Para responder consultas, auditar o diseñar piezas, se leen los datos directamente de la pestaña correspondiente de Google Sheets mediante la API de Google / Python.
 
-### Paso 2: Memoria Histórica Local (`.output/Marketing/[Cliente]/`)
-1. Inspeccionar el archivo `.md` del mes anterior (`[Cliente]_[Año]_[MesAnterior].md`).
-2. Excluir productos o temáticas que ya tuvieron foco reciente para garantizar rotación continua.
+---
 
-### Paso 3: Investigación Web & Benchmarking de Competencia
-1. Realizar una búsqueda web rápida sobre novedades de la industria, productos y competidores del cliente.
-2. Detectar vacíos de contenido (*content gaps*) y tendencias del formato en redes sociales.
+## 📋 Flujo de Trabajo Operativo
 
-### Paso 4: Algoritmo de Generación y Redacción
-1. Priorizar requerimientos explícitos del cliente.
-2. Completar la cuota mensual con propuestas de valor basadas en catálogo y benchmarking.
-3. **Uso de Efemérides (Fallback):** Usar efemérides únicamente como sugerencia secundaria cuando falten temas técnicos o comerciales.
-4. **Directiva de Redacción por Formato:**
-   - *Feed (Carruseles, Placas Estáticas, Reels):* Redactar copy persuasivo completo con gancho, desarrollo y CTA.
-   - *Stories (Historias):* **NO redactar copy**. El campo de copy debe quedar vacío; toda la comunicación se define en la indicación visual (arte, titulares en placa y stickers interactivos).
-5. Redactar respetando rigurosamente los **16 campos oficiales en bloques/tarjetas campo por renglón**.
+### 1. Lectura de Parámetros (`.output/Marketing/[Cliente]/profile.md`)
+- Obtener el Spreadsheet ID del cliente, tono de voz, cuota mensual y particularidades de marca.
 
-### Paso 5: Generación de Notas Estratégicas al Pie
-Al final del archivo `.md`, incluir siempre:
-- **📈 Tendencias del Rubro & Redes Sociales**
-- **🔍 Análisis de Competencia & Oportunidades**
-- **💡 Sugerencias Profesionales para el Próximo Mes**
-- **🗄️ Backlog Acumulativo de Contenidos**
+### 2. Edición o Corrección de Celdas Existentes (Quirúrgica)
+- Identificar la fila (`ID`) y la columna (`A` a `P`) objetivo.
+- Modificar **únicamente esa celda** en el Google Sheet vía script de actualización puntual.
 
-### Paso 6: Persistencia Exclusiva en Markdown (`.md`)
-1. Guardar en `.output/Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md` estructurado en bloques verticales por publicación separados por `---`.
-2. Prohibido guardar `.csv` en disco; la persistencia es 100% Markdown.
+### 3. Creación de un Nuevo Mes de Planificación
+- Diseñar la grilla completa con sus 16 campos respetando los requerimientos del cliente y la jerarquía de redacción.
+- Escribir directamente en la pestaña `Cal MM-YY` de Google Sheets.
 
-### Paso 7: Sincronización y Actualizaciones en Google Sheets (La Fuente de la Verdad)
-1. **Google Sheets es la única fuente de la verdad:** Todo estado de publicación (`Publicado`, `Chequeado`, etc.), links reales de Drive y URLs de publicaciones cargadas en Sheets mandan sobre cualquier archivo local.
-2. **Convención de Pestañas Mensuales (`Cal MM-YY`):**
-   - Cada mes se organiza en su propia pestaña con el formato `Cal MM-YY` (ej: `Cal 09-26` para septiembre 2026, `Cal 10-26` para octubre 2026).
-   - **Búsqueda Inteligente:** Al consultar o modificar, el agente busca primero la pestaña correspondiente al mes solicitado. Si no existe, la crea automáticamente con la estructura institucional de 16 columnas y validaciones.
-3. **Modificaciones / Inserciones incrementales:** Al modificar, agregar o reemplazar piezas en un calendario existente, **se debe leer primero el estado actual de la pestaña correspondiente en Google Sheets** para preservar los estados de publicaciones ya ejecutadas y recursos cargados. Modificar celdas o filas específicas sin pisar el resto de la grilla.
-4. Para aprovisionamiento inicial o sincronización completa de un mes:
-   ```bash
-   python .output/scripts/sync_to_sheets.py <SPREADSHEET_ID_O_URL> .output/Marketing/[NombreCliente]/[NombreCliente]_[Año]_[Mes].md "Cal MM-YY"
-   ```
-
-### Paso 8: Estructura de Assets y Google Slides en Google Drive
-1. **Jerarquía en Drive (Carpeta Raíz `ID: 18mFyF3Kr30zyeZyd-fYTpd4NiOlMLMqH`):**
-   - Carpeta Cliente: `{CLIENTE}/`
-   - Carpeta Período: `{CLIENTE}/{YYYY}-{MM}/`
-   - Documento de Presentación: `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides`
-   - Subcarpetas de Piezas: `{YYYY}-{MM}_{NUMERO DE PIEZA}/` (ej: `2026-09_01/`, `2026-09_02/`...).
-   - **Subcarpeta de Versión Obligatoria:** `v{NNN}/` (ej: `v001/`, `v002/`...).
-   - **Regla de Selección:** Al armar Google Slides se toma siempre por defecto la versión más reciente (`vNNN` más alto).
-2. Consultar la habilidad [`google-slides`](file:///.agents/skills/google-slides/SKILL.md) para la generación automatizada de las diapositivas ejecutivas.
+### 4. Producción Gráfica y Google Slides
+- Los assets generados localmente se guardan en `.output/Marketing/[Cliente]/assets/`.
+- La sincronización con Google Slides lee la información directamente desde Google Sheets (consultar [`google-slides`](file:///.agents/skills/google-slides/SKILL.md)).

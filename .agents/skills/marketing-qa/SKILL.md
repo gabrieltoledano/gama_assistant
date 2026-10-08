@@ -35,10 +35,10 @@ Al auditar o corregir cualquier pieza, aplicar siempre esta cadena de mando:
 
 1. **Marcas Comercializadas:** Verificar que todas las marcas mencionadas pertenezcan al catálogo oficial del cliente (contrastando con `profile.md`, sitio web oficial y redes) salvo instrucción explícita de nivel superior.
 2. **Espectro de Productos / Servicios Reales:** Validar que no se atribuyan características, tiempos de entrega, beneficios o compatibilidades inexistentes o no confirmadas.
-3. **Extensión y Pertinencia de Carruseles:** Verificar que los carruseles no excedan de 4 a 6 placas y que cada placa aporte valor concreto sin información de relleno impráctica.
-4. **Textos en Imagen Sintéticos:** Comprobar que las indicaciones visuales para diseño contengan titulares cortos (menos de 7-10 palabras) y viñetas breves, evitando párrafos densos sobre la gráfica.
+3. **Extensión y Síntesis de Carruseles:** Verificar que los carruseles apliquen máxima síntesis (idealmente 3 a 4 slides), evitando estirar conceptos en 5 o más placas salvo estricta necesidad técnica o requerimiento puntual del cliente. Cada placa debe aportar información indispensable y concisa.
+4. **Textos en Imagen & Copys con Bajadas de Línea Estructuradas:** Comprobar que las indicaciones visuales identifiquen explícitamente el producto/tema principal. Validar que todo texto largo (desglose de slides en carruseles y párrafos/viñetas de copys) **utilice saltos de línea claros (`\n`)** dentro de la celda para una óptima lectura visual, sin bloques compactos.
 5. **Chequeo de Canales y CTAs:** Validar que los números de WhatsApp, direcciones físicas y derivaciones al "link en bio" coincidan con la información real oficial.
-6. **La Verdad en Google Sheets:** Asegurar que las piezas reflejen el estado real del Google Sheet (`Cal MM-YY`) y que no se hayan sobreescrito publicaciones ya realizadas o aprobadas.
+6. **La Verdad Exclusiva en Google Sheets:** Asegurar que las piezas se auditen directamente desde el Google Sheet (`Cal MM-YY`), validando que no se sobreescriban publicaciones ya realizadas o aprobadas, preservando links de Drive y estados existentes.
 7. **Regla de Formato para Stories:** Comprobar que las piezas tipo `Story` tengan el campo `Copy` con `-` y toda la comunicación en la placa y stickers interactivos.
 8. **Cuota y Desglose Contractual:** Comparar la cantidad de piezas y mix de formatos contra `profile.md` (o la instrucción vigente del usuario/cliente).
 9. **Tono de Voz y Tratamiento:** Verificar que el tono se ajuste a la jerarquía de prioridades (voseo vs tuteo, seriedad técnica vs tono distendido).

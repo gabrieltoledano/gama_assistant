@@ -23,9 +23,21 @@ Según el objetivo del texto, elegir una fórmula:
 
 ---
 
+### 3. Titulares y Microcopy en Piezas Gráficas (Portadas, Placas y Stories)
+- **Claridad sobre Abstracción:** El titular dentro de la imagen debe comunicar de inmediato y de forma autónoma el tema central o producto (ej: *"Radiadores de agua para camiones"* en vez de frases aisladas como *"Stock disponible"*).
+- **Estructura Recomendada:** Titular Principal de Producto/Tema + Subtítulo o Badge de Valor (Beneficio, Disponibilidad o Importación).
+
+---
+
 ## 📱 Regla Operativa para Historias (Stories)
 - **Sin Copy de Texto:** En publicaciones en formato **Story**, **NO se redacta copy descriptivo ni pie de foto**, dado que las plataformas sociales (Instagram, Facebook) no disponen de campo de copy de texto para historias.
 - **Enfoque Creativo:** Todo el esfuerzo de comunicación persuasiva debe volcarse en:
-  1. Titular o gancho directo legible sobre la placa (menos de 7 palabras).
+  1. Titular o gancho directo legible sobre la placa (menos de 7 palabras, con sujeto claro).
   2. Elementos gráficos / checklist visual.
   3. Stickers interactivos nativos (encuestas, preguntas, links a WhatsApp / Bio).
+
+---
+
+### 4. Formateo Visual y Bajadas de Línea Obligatorias
+- **Estructura en Celdas y Redes:** Todo texto largo debe redactarse con saltos de línea claros (`\n\n`) separando cada párrafo, y saltos de renglón (`\n`) para desglosar ítems, listas y viñetas numeradas.
+- **Prohibición de Bloques Compactos:** Queda prohibido generar bloques de texto continuo y denso sin saltos de línea. La respiración visual y legibilidad en celdas de Google Sheets es obligatoria.
