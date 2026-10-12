@@ -14,7 +14,8 @@ Generar presentaciones profesionales en **Google Slides** listas para presentar 
 
 Las operaciones sobre Google Slides y Google Drive se realizan mediante **OAuth2 User Authorization** utilizando las credenciales y tokens almacenados en:
 - **Tokens:** `.output/tokens/google_token.json`
-- **Client Secrets:** `.output/docs/client_secret_*.json`
+- **Client Secrets:** `.output/tokens/client_secret.json`
+- **Módulo Centralizado:** `.output/scripts/auth_google.py`
 - **Alcances (*Scopes*) Requeridos:**
   ```python
   SCOPES = [
