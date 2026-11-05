@@ -17,30 +17,33 @@ Antes de crear o ubicar cualquier informe, se debe verificar el perfil del clien
 ### 1. Clientes gestionados para Roig Digital (Ej: RAPA SACIF)
 * **Modalidad de Creación:** **CLONACIÓN OBLIGATORIA** del informe del mes inmediato anterior (ej: clonar Agosto para generar Septiembre).
 * **Branding e Identidad:** Mantener estrictamente el branding, tipografías, colores, íconos y **logo institucional de Roig Digital** (incluyendo el cierre `www.roigdigital.com`).
-* **Ubicación en Google Drive:** Debe crearse y alojarse dentro de la carpeta compartida histórica de informes del cliente (ej. para Rapa: `Informes RRSS Rapa` con `ID: 1jzq7Mf5nHqoF960DQgUwGYREk1A68nwj`).
+* **Ubicación en Google Drive:** Debe crearse y alojarse **en la misma carpeta del período mensual correspondiente** donde reside la presentación de calendario (`Mi unidad/GamaDigital/Marketing/{CLIENTE}/{YYYY}-{MM}/`), conviviendo ambos archivos (`.gslides`) en el mismo directorio.
 * **Nomenclatura Oficial:** `[CLIENTE] - Reporte Orgánico RRSS [Mes] [Año]` *(Ej: `RAPA - Reporte Orgánico RRSS Septiembre 2026`)*.
 
 ### 2. Clientes directos de Gama Digital
 * **Modalidad de Creación:** Generación con **plantilla/diseño propio** de Gama Digital.
 * **Branding e Identidad:** Identidad visual de la marca del cliente combinada con el sello de Gama Digital.
-* **Ubicación en Google Drive:** Debe crearse y alojarse dentro de la **carpeta de materiales del período** correspondiente, en el mismo directorio donde reside la presentación de calendario (`Mi unidad/GamaDigital/Marketing/{CLIENTE}/{YYYY}-{MM}/`).
+* **Ubicación en Google Drive:** Debe crearse y alojarse dentro de la **carpeta del período mensual** correspondiente, en el mismo directorio donde reside la presentación de calendario (`Mi unidad/GamaDigital/Marketing/{CLIENTE}/{YYYY}-{MM}/`).
 
 ---
 
 ## 📊 Fuentes de Datos & Extracción de Métricas
 
-Para generar el reporte se consolidan tres fuentes:
+Para generar el reporte se consolidan tres fuentes, organizadas localmente bajo la ruta `.output/Marketing/[Cliente]/assets/[YYYY-MM]/`:
 
 1. **Publicaciones de Facebook (CSV):**
    - Exportado desde Meta Business Suite > *Estadísticas > Contenido > Exportar datos (Pestaña Facebook)*.
+   - Guardar en `.output/Marketing/[Cliente]/assets/[YYYY-MM]/`.
    - Columnas clave: Título/Descripción, Visualizaciones, Alcance, Reacciones, Comentarios, Compartidos, Total de clics.
 2. **Publicaciones de Instagram (CSV):**
    - Exportado desde Meta Business Suite > *Estadísticas > Contenido > Exportar datos (Pestaña Instagram)*.
+   - Guardar en `.output/Marketing/[Cliente]/assets/[YYYY-MM]/`.
    - Columnas clave: Descripción, Visualizaciones, Alcance, Me gusta, Comentarios, Compartidos, Guardados.
 3. **Público y Demografía (Capturas o Datos):**
    - Capturas oficiales desde Meta Business Suite > *Estadísticas > Público*:
      - **Facebook:** `Público.png` (Seguidores totales, % Hombres/Mujeres, edades predominantes, principales ciudades y países).
      - **Instagram:** `Público_IG.png` (Seguidores totales de IG, distribución etaria, top ciudades).
+   - Guardar en `.output/Marketing/[Cliente]/assets/[YYYY-MM]/`.
 4. **Métricas de Cuenta & Resumen:**
    - Visualizaciones totales, alcance pago vs. orgánico, seguidores netos ganados/perdidos (follows/unfollows) y visitas al perfil.
 
