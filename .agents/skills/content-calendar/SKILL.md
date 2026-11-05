@@ -22,12 +22,36 @@ description: Procedimiento para planificar, auditar y gestionar calendarios de c
      - 🚫 **NUNCA** sobreescribir la hoja entera ni volcar datos masivos que pisen columnas no involucradas.
      - 🚫 **NUNCA** alterar estados (`Estado`, `Estado de Diseño`), enlaces colocados (`Link Recurso Drive`, `Link Publicación`) u observaciones ya registradas, salvo que el usuario ordene expresamente modificar ese campo puntual.
 
-3. **REGLA DE ORO DE CRITERIO DE REDACCIÓN (3 Pasos Estrictos ante Pedidos del Cliente):**
-   Al definir o redactar cualquier titular, gancho o indicación basada en un requerimiento del cliente:
-   - **Paso 1:** Si tal como la sugiere el cliente está bien redactada, **se usa esa frase exacta**.
-   - **Paso 2:** Si no está del todo bien redactada y se puede salvar modificándola lo menos posible, **se aplica ese cambio mínimo indispensable**.
-   - **Paso 3:** Si no tiene solución de corrección menor, **se crea otra frase de reemplazo manteniendo fielmente el espíritu y términos que quiso expresar el cliente**.
-4. **USO OBLIGATORIO DE BAJADAS DE LÍNEA EN TEXTOS LARGOS (LEGIBILIDAD):**
+3. **REGLA DE ORO DE CRITERIO DE REDACCIÓN Y SIMPLIFICACIÓN CONCEPTUAL:**
+   - **No complejizar las ideas del cliente:** Tender siempre a lo más simple y minimalista conceptualmente hablando.
+   - Si el cliente ya nos da una idea de título para la pieza y frase secundaria, **se usa esa idea directa sin inventar nada extraordinario ni enredar el diseño**.
+   - **No forzar piezas técnicas sin material gráfico real:** Si el cliente no provee material gráfico (fotos de productos, planos o piezas técnicas), queda terminantemente prohibido inventar o sugerir fotos de repuestos o piezas complejas que no existen. La IA no refleja el rigor técnico necesario para componentes mecánicos específicos.
+   - **Tres Pasos Estrictos ante sugerencias del Cliente:**
+     - **Paso 1:** Si tal como la sugiere el cliente está bien redactada, **se usa esa frase exacta**.
+     - **Paso 2:** Si no está del todo bien redactada y se puede salvar modificándola lo menos posible, **se aplica ese cambio mínimo indispensable**.
+     - **Paso 3:** Si no tiene solución de corrección menor, **se crea otra frase de reemplazo manteniendo fielmente el espíritu y términos que quiso expresar el cliente**.
+
+4. **INSTRUCCIONES DE ARTE / INDICACIÓN VISUAL DIRECTAS (SIN EXPLICACIONES REDUNDANTES):**
+   - **Prohibido hacer guiones explicativos extensos, justificativos o llenos de slides innecesarios.** No hay que convencer a nadie ni extenderse.
+   - Las instrucciones en la **Columna G (Indicación Visual / Arte)** deben ser breves, sintéticas y al grano.
+   - Esquema directo de referencia para slides/piezas:
+     ```text
+     Slide 1
+     Título: [Texto]
+     Fondo: [Color/Estilo plano o institucional]
+     Frase al pie: [Texto secundario]
+     ```
+   - **Botón de WhatsApp:** Siempre que se dé la indicación de incluir un botón o sticker de WhatsApp, **se debe agregar obligatoriamente el link directo a la indicación** (ej: `https://wa.me/5491137393003`).
+
+5. **REGLAS ESTRICTAS PARA EL FORMATO STORY (HISTORIAS):**
+   - En publicaciones tipo **Story**:
+     - **NO VA Gancho (Hook):** La celda de Gancho (Columna H) se completa con `-`.
+     - **NO VA Copy:** La celda de Copy (Columna I) se completa con `-`.
+     - **NO VA CTA de texto en celda:** La celda de CTA (Columna J) se completa con `-` (la acción se resuelve exclusivamente en la pieza visual con sticker/enlace directo).
+     - **Hashtags:** En Stories **NO se colocan hashtags** en la celda (Columna K con `-`), salvo pedido puntual del cliente mediante sticker interactivo.
+     - **Prioridad de Imágenes `_demo` en Presentaciones:** Al sincronizar o maquetar presentaciones en Google Slides, si en la carpeta de Drive existen archivos con sufijo `_demo` (ej: `..._demo_v001_01.png`), se deben utilizar **siempre esas imágenes demo**, ya que exhiben la simulación real de encuestas, trivias y stickers interactivos nativos sobre la placa.
+
+6. **USO OBLIGATORIO DE BAJADAS DE LÍNEA EN TEXTOS LARGOS (LEGIBILIDAD):**
    - En celdas con textos extensos o estructurados (especialmente **Columna G - Indicación Visual / Arte** y **Columna I - Copy**), es **obligatorio aplicar saltos de renglón (`\n` o `Alt+Enter`)**:
      - **En Indicación Visual / Carruseles:** Separar nítidamente cada lámina (`Slide 1:\n...`, `Slide 2:\n...`, `Slide 3:\n...`).
      - **En Copys persuasivos:** Separar párrafos (`\n\n`) y estructurar los ítems/viñetas en renglones individuales (`\n1️⃣ ...\n2️⃣ ...`).

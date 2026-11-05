@@ -86,13 +86,14 @@ Toda presentación de informe mensual para clientes debe componerse de las sigui
   - Título estructurado: `PIEZA {N} ({FECHA}) - {FORMATO}` y subtítulo de pilar.
   - **Botón a Carpeta en Google Drive (Obligatorio):** Ubicado en el extremo superior derecho del header (`X: 6,772,000 EMU`, `Y: 260,000 EMU`, ancho `2,000,000 EMU`, alto `420,000 EMU`) con texto `"📁 Ver en Drive ↗"` e hipervínculo directo al URL de la carpeta del asset en Drive registrado en el Google Sheet (`Link Recurso Drive`).
 - **Columna Izquierda (Visual / Mockup / Placeholder):**
-  - **Piezas Estáticas:** Imagen PNG en alta resolución (`3,450,000 x 3,450,000 EMU` / cuadrado 1:1).
+  - **Piezas Estáticas:** Imagen PNG en alta resolución (`3,450,000 x 3,450,000 EMU` / cuadrado 1:1 o 4:5).
   - **Carruseles (2 placas):** 2 imágenes lado a lado (`1,700,000 x 1,700,000 EMU` c/u).
-  - **Carruseles (3 placas):** 3 miniaturas horizontales (`1,100,000 x 1,100,000 EMU` c/u).
+  - **Carruseles (3 placas):** 3 láminas horizontales en proporción cuidada (ej: `1,100,000 x 1,375,000 EMU` para 4:5).
   - **Carruseles (4 placas):** Cuadrícula 2x2 (`1,700,000 x 1,700,000 EMU` c/u).
-  - **Stories (Formato Vertical 9:16):** Imagen vertical (`2,000,000 x 3,555,555 EMU` centrada en la columna).
+  - **Stories (Formato Vertical 9:16):** Imágenes verticales secuenciales (`1,650,000 x 2,933,333 EMU` c/u en secuencias dobles).
+  - **Regla Estricta para Stories (Mockups Demo):** En piezas tipo `Story`, si en el repositorio de Drive existen versiones con el sufijo `_demo` (ej: `2026-11_01_..._demo_v001_01.png`), **es obligatorio usar prioritariamente las imágenes `_demo`**, ya que contienen la demostración visual real de cómo quedan insertadas las encuestas, trivias y stickers en Instagram.
   - **Reels / Videos:** Imagen del poster (`vNNN_poster.png`) en alta resolución.
-  - **Reels / Piezas Sin Asset Gráfico (Esperando Material):** Tarjeta contenedora institucional oscura con ícono/titular *"🎬 FORMATO REEL (VIDEO 9:16)"*, subtítulo descriptivo y badge visible *"⏳ ESTADO: ESPERANDO MATERIAL AUDIOVISUAL"*.
+  - **Reels / Piezas Sin Asset Gráfico (Esperando Material o En Proceso):** Tarjeta contenedora institucional con ícono/titular descriptivo y badge visible *"⏳ ESTADO: EN PROCESO DE PRODUCCIÓN"* o *"⏳ ESPERANDO MATERIAL AUDIOVISUAL"*.
 - **Columna Derecha (Card de Información Editorial):**
   - Tarjeta rectangular limpia (`shapeType: 'RECTANGLE'`) con fondo `#FAFCFF` y borde sutil `#D9E1EB` (1pt).
   - Encabezado: Fecha sugerida, Pilar de contenido, Redes destino y Formato.
@@ -170,9 +171,15 @@ Para insertar imágenes alojadas en Google Drive dentro de Google Slides vía AP
      ```bash
      python .output/scripts/generate_rapa_slides.py
      ```
-4. **Manejo de Errores, UTF-16 y Limpieza Automática:**
+4. **Edición Quirúrgica de Presentaciones Existentes:**
+   - Para cambios puntuales de assets o textos en presentaciones ya creadas, **NO redibujar ni vaciar la presentación**.
+   - Utilizar las operaciones quirúrgicas disponibles en el servidor MCP o vía API:
+     - `replaceImage`: Reemplazar la imagen manteniendo la posición y escala original del elemento sin alterar el slide.
+     - `replaceAllText` o `deleteText` + `insertText`: Actualizar fechas, copys o metadatos únicamente en sus rangos específicos.
+5. **Manejo de Errores, UTF-16 y Limpieza Automática:**
    - Utilizar siempre `utf16_len()` y segmentación estructurada de textos para evitar desfases tipográficos producidos por emojis.
    - Validar que los `shapeType` utilicen enums válidos de la API (`ROUND_RECTANGLE`, `RECTANGLE`, `TEXT_BOX`).
    - En caso de error durante el `batchUpdate`, el script debe capturar la excepción y limpiar borradores inconsistentes.
-5. **Entrega:**
+6. **Entrega:**
    Entregar el enlace directo en modo edición (`https://docs.google.com/presentation/d/[ID]/edit`) para revisión del cliente o equipo de cuentas.
+

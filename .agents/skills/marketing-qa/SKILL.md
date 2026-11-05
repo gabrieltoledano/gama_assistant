@@ -39,12 +39,14 @@ Al auditar o corregir cualquier pieza, aplicar siempre esta cadena de mando:
 4. **Textos en Imagen & Copys con Bajadas de Línea Estructuradas:** Comprobar que las indicaciones visuales identifiquen explícitamente el producto/tema principal. Validar que todo texto largo (desglose de slides en carruseles y párrafos/viñetas de copys) **utilice saltos de línea claros (`\n`)** dentro de la celda para una óptima lectura visual, sin bloques compactos.
 5. **Chequeo de Canales y CTAs:** Validar que los números de WhatsApp, direcciones físicas y derivaciones al "link en bio" coincidan con la información real oficial.
 6. **La Verdad Exclusiva en Google Sheets:** Asegurar que las piezas se auditen directamente desde el Google Sheet (`Cal MM-YY`), validando que no se sobreescriban publicaciones ya realizadas o aprobadas, preservando links de Drive y estados existentes.
-7. **Regla de Formato para Stories:** Comprobar que las piezas tipo `Story` tengan el campo `Copy` con `-` y toda la comunicación en la placa y stickers interactivos.
-8. **Cuota y Desglose Contractual:** Comparar la cantidad de piezas y mix de formatos contra `profile.md` (o la instrucción vigente del usuario/cliente).
-9. **Tono de Voz y Tratamiento:** Verificar que el tono se ajuste a la jerarquía de prioridades (voseo vs tuteo, seriedad técnica vs tono distendido).
-10. **Prevención de Enlaces Huérfanos:** Verificar que no haya URLs en copys de Instagram/Facebook que no sean clickeables.
-11. **Rotación Temática:** Comprobar que no se dupliquen ganchos o temáticas idénticas respecto al mes anterior.
-12. **Factibilidad Audiovisual:** Si hay piezas tipo Video Reel y no existe material filmado del cliente, asegurar que la indicación técnica esté orientada a generación con IA o animación gráfica para no trabar el diseño.
+7. **Regla de Formato para Stories:** Comprobar que las piezas tipo `Story` tengan los campos `Gancho`, `Copy`, `CTA` y `Hashtags` completados con `-`, resolviendo toda la comunicación visualmente y con stickers/enlaces nativos.
+8. **Simplificación Conceptual & Factibilidad de Material:** Verificar que no se hayan complejizado innecesariamente las ideas provistas por el cliente y que las instrucciones de arte sean directas, breves (sin guiones sobreexplicados ni exceso de slides) y sin requerir fotos técnicas inexistentes cuando el cliente no suministra material gráfico.
+9. **Link en Botón de WhatsApp:** Verificar que toda indicación que sugiera botón/enlace de WhatsApp incluya el link directo clickeable.
+10. **Cuota y Desglose Contractual:** Comparar la cantidad de piezas y mix de formatos contra `profile.md` (o la instrucción vigente del usuario/cliente).
+11. **Tono de Voz y Tratamiento:** Verificar que el tono se ajuste a la jerarquía de prioridades (voseo vs tuteo, seriedad técnica vs tono distendido).
+12. **Prevención de Enlaces Huérfanos:** Verificar que no haya URLs en copys de Instagram/Facebook que no sean clickeables.
+13. **Rotación Temática:** Comprobar que no se dupliquen ganchos o temáticas idénticas respecto al mes anterior.
+14. **Factibilidad Audiovisual:** Si hay piezas tipo Video Reel y no existe material filmado del cliente, asegurar que la indicación técnica esté orientada a generación con IA o animación gráfica para no trabar el diseño.
 
 ---
 

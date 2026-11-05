@@ -24,17 +24,22 @@ Según el objetivo del texto, elegir una fórmula:
 ---
 
 ### 3. Titulares y Microcopy en Piezas Gráficas (Portadas, Placas y Stories)
-- **Claridad sobre Abstracción:** El titular dentro de la imagen debe comunicar de inmediato y de forma autónoma el tema central o producto (ej: *"Radiadores de agua para camiones"* en vez de frases aisladas como *"Stock disponible"*).
-- **Estructura Recomendada:** Titular Principal de Producto/Tema + Subtítulo o Badge de Valor (Beneficio, Disponibilidad o Importación).
+- **Principio de Máxima Simplicidad y No Complejización:**
+  - Tender siempre a lo más simple y minimalista conceptualmente hablando.
+  - Si el cliente ya nos da una idea de título para la pieza y frase secundaria, **se usa esa idea directa sin inventar nada extraordinario ni enredar el diseño**.
+  - No inventar ni asumir fotografías de productos, despieces o elementos técnicos cuando el cliente no suministra material gráfico.
+  - El titular dentro de la imagen debe comunicar de inmediato el tema central o producto de forma limpia y directa.
 
 ---
 
 ## 📱 Regla Operativa para Historias (Stories)
-- **Sin Copy de Texto:** En publicaciones en formato **Story**, **NO se redacta copy descriptivo ni pie de foto**, dado que las plataformas sociales (Instagram, Facebook) no disponen de campo de copy de texto para historias.
-- **Enfoque Creativo:** Todo el esfuerzo de comunicación persuasiva debe volcarse en:
-  1. Titular o gancho directo legible sobre la placa (menos de 7 palabras, con sujeto claro).
-  2. Elementos gráficos / checklist visual.
-  3. Stickers interactivos nativos (encuestas, preguntas, links a WhatsApp / Bio).
+- **Sin Copy de Texto ni Gancho ni CTA en celda:**
+  - En publicaciones en formato **Story**, **NO se redacta Gancho (Hook), Copy descriptivo, ni CTA de texto en la grilla** (todas estas celdas se completan con `-`).
+  - **Hashtags:** En Stories **NO van hashtags** en el registro del calendario (`-`).
+- **Enfoque Visual y Minimalista:**
+  - Todo se resuelve en la placa gráfica o mediante stickers interactivos nativos (ej: sticker de enlace a WhatsApp).
+  - Si se indica botón o enlace de WhatsApp en la pieza, **es obligatorio consignar el link completo correspondiente**.
+  - Instrucciones de arte directas, breves y sin justificaciones extensas.
 
 ---
 
