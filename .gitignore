@@ -1,11 +1,26 @@
-# Entorno y credenciales
+# Entorno y credenciales locales
 .env
 .env.local
 .env.*.local
 
-# Carpeta de salida y artefactos dinámicos generados por la IA
-.output/
+# Tokens y secretos de autenticación (NUNCA SUBIR A GIT)
+.output/tokens/
+.output/tokens/*
+.output/docs/client_secret*.json
+client_secret*.json
+google_token*.json
 
-# Logs y temporales
-scratch/
+# Python cache y temporales
+__pycache__/
+*.py[cod]
+*$py.class
 *.log
+scratch/
+
+# Carpeta de salida general (artefactos pesados, imágenes, temporales)
+.output/*
+
+# EXCEPCIONES: Incluir en Git los scripts y la documentación técnica
+!.output/scripts/
+!.output/docs/
+!.output/history/
