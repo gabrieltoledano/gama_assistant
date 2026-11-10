@@ -1,0 +1,97 @@
+* PLESK *
+ url: https://74.208.132.7:8443
+user: root
+pass: 99SxNU1s
+
+* SITIOS *
+https://granotec.com/
+https://granotec.com/cl
+https://granotec.com/pe
+https://granotec.com/ec
+https://granotec.com/co
+https://granotec.com/la
+
+https://search.google.com/search-console
+
+https://docs.google.com/document/d/1TC89RKf9TdkUkEwvTOGoLLOx0kvfQCnz5f8nEw-iyKo/edit
+
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+
+* MANTENIMIENTO REGIONAL *
+
+1 Backup general de archivos de sitio regional y de países
+  [Plesk --> Tools & Settings --> Backup Manager]
+  Print.
+  [Plesk --> Domains --> granotec.com --> Files]
+  Crear backup de la carpeta httpdocs y descargarlo.
+
+2 Base de datos de copia de seguridad
+  [Plesk --> Domains --> granotec.com --> Databases --> phpMyAdmin]
+  Exportar base.
+
+3 HTTPS / SSL
+  [Navegador incognito --> granotec.com]
+  Print.
+
+4 Chequeo general visual aterrizaje regional
+  "El sitio se muestra correctamente."
+  Print de la portada.
+
+5 Resolución de problemas detectados
+  "No se detectaron problemas al navegar la página."
+
+6 Chequeo SEO / Rendimiento
+  [https://pagespeed.web.dev/]
+  Print de los 4 circulos.
+
+7 Chequeo de virus revisión manual
+  Revisar index / htaccess en raiz y admin.
+  [Plesk --> Imunify]
+  Print de los dominios de granotec.com.
+
+--------------------------------------------------------------------------
+
+* INFORME GOOGLE SEARCH CONSOLE *
+
+1 Seguridad
+  [Google Search Console --> Seguridad --> Problemas De Seguridad]
+  "No se detectaron problemas de seguridad."
+  Print.
+
+2 Acciones manuales
+  [Google Search Console --> Seguridad --> Acciones Manuales]
+  "No se detectaron problemas."
+  Print.
+
+3 Experiencia
+  [Google Search Console --> Experiencia --> Core Web Vitals]
+  "Medición de experiencia de usuario (Core Web Vitals). Todas las páginas mantienen una experiencia buena. No se encontraron deficiencias ni posibles mejoras. Todas las páginas son seguras, no se detectaron páginas con protocolo inseguro."
+  Print.
+
+4 Performance
+  [Google Search Console --> Experiencia --> Core Web Vitals]
+  "Se realizaron algunas mejoras para optimización, y habiendo finalizado este período todas las URL se muestran catalogadas como rápidas. Ninguna fue considerada pobre ni con necesidades de mejoras. Tanto en PC de escritorio como en teléfonos móviles."
+  Print.
+
+5 Indexación
+  [Google Search Console --> Indexacion --> Paginas]
+  "Se continúa con el proceso de desindexación de páginas obsoletas mientras que la indexación de las páginas vigentes se muestra completa."
+  Print.
+
+--------------------------------------------------------------------------
+
+* MANTENIMIENTO PAIS *
+
+1 Chequeo general visual de sitio
+  "El sitio se muestra correctamente."
+  Print de la portada.
+
+2 Chequeo Forms / Envios SMTP
+  Print de envio.
+
+3 Chequeo de DB de contactos
+  Print de registro en base de datos.
+
+4 Resolución de problemas detectados
+  "No se detectaron problemas al navegar la página."

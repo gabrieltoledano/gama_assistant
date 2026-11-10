@@ -1,0 +1,164 @@
+MAXI --------------------------------------------
+
+En curso:
+COLLINS: Aprobaron presupuesto 3 sitios Deadline teórico 30/10/26 ESPERANDO MOCKUP
+GOARPUBLICIDAD: cambios en el sitio web RESPONDIERON
+
+
+Stand by:
+DESTIN: Catálogo Esperando feedback
+ARD: https://drive.google.com/drive/folders/1sVwxJzO6pOxwXjLJKiEWo5Ro7_agrZwx
+Instrucciones Parte2.pdf son correcciones del sitio actual.
+Carpeta MODIFICACIONES son cosas nuevas para aplicarle al sitio.
+HENKO: se presentó esperando feedback
+TERAPIA OCUPACIONAL: Esperando feedback de Salva
+ALPROS: Desarrollo WEB Wordpress Esperando feedback
+AMORAMARILLO: se viene meet con las clientas - tema promos 
+MULTIPERCHAS: Finalizar landings (falta reunion de Mati con el cliente) 60k migracion ESPERANDO CONFIRMACION
+
+
+Finalizados:
+DHERMAESTETICA: Falta Search Console:
+sitemap.xml ,robots.txt y LLMS.txt
+Ver “problemas” redirecciones, no indexacion, error 404, etc
+Desindexar páginas inexistentes
+URL canonica
+ELGIRODE180: Migracion y fin de proyecto
+ZANELLATO: Fin de proyecto ?????????
+SUMMITAGRO AR: nuevo drone ver email 
+SUMMITAGRO AR: Importante se publica el miércoles 25/09 a las 8 AM
+Link en menu despues de home “IWAI: 25 Años” 
+Publicar slide en Smart Slider- Crear slide de IWAI- Crear item de menu
+CHECKLIST: Confeccionar checklist de fin de proyecto y de mantenimiento mensual
+
+GABY ------------------------------------------
+
+En curso:
+
+SHIMANO: aprobaron presupuesto.
+BAIC: se viene fin de proyecto y ver fin de proyecto
+RACE MATE: Finalizar proyecto 22 deadline tenerlo una semana antes minimo
+IEA: del lado del cliente esperando para finalizar y migrar
+DHERMAESTETICA: se aprobó fase 2 (documento) 
+MAQUIPHENOL: transformar a HTML el de from patagonia y configurar el SMTP
+
+RAPA: marketing avisar a Cande que actualizamos el sheet
+DPK: para fin de semana lograr tener todo para hacer pruebas y ver email "Comentarios DPK"
+—-----------------------------------------------------------
+COLLINS: en proceso
+CHERY y LINK&CO: esperando para arrancar
+HOGAR OBRERO: APROBADO Comenzar semana que viene
+AUTING: confirmado 
+PM70: 20 nov se renueva - migración de servidor
+
+FAEN: cotizar posicionamiento WEB
+BOILERPLATE POCKET: terminar para aplicar en Henko y Terapia
+BOILERPLATE GAMA CODE: terminar par comenzar la plataforma definitiva
+MIGRACIONES GAMA: tema DNSs dominios que quedan deprecados
+
+Para empezar
+
+Stand by
+GRANOTEC: avanzar proyecto
+BAIC: migracion preparar y enviar a Fabian Esperando Feedback
+DHERMA: cotizar doc en discord
+OFFICETRACK: actualizar lista de precios y enviar
+ORI-TEC: aprobaron presupuesto. REGISTRAR DEFINIR QUE ACEPTARON YA QUE ERAN VARIOS PRESUPUESTOS
+CEM: Ajustes - Falta material
+KM0: APROBADO REGISTRAR (No se que es ????)
+AGENTES IA: avanzar plataforma base
+MULTIPERCHAS: landings pendientes
+ELECTROSHOP: dando vuelta ecommerce
+KARAOKE: cuenta FTP para bajar backups + ticket a contabo para extender Storage
+TANDIL MARATON: Cotizar a salvador
+
+Finalizado
+OSPICAL: Form no anda - Probar ambos SMTP EN producción y veri cual anda y cual no. Si anda uno solo enviar todo desde esa cuenta
+MAQUIPHENOL: 
+Pendiente que deleguen maqui-antioxidante.com a hostinger
+El de Tiendanube necesitamos que envie los forms a info@maquiphenol.com
+Los otros tienen que enviar y recibir también desde info@maquiphenol.com chequear asunto con sitioESPERANDO SMTP
+MAQUIPHENOL: Presupuesto pack horas ajustes WEB tiendanube
+MAZFREN: correcciones email “Fwd: correcciones web mazfren 
+OSPICAL: Subir sitio Publicar cambios COTIZAR ÚLTIMOS 3 MAILS
+ORI-TEC: cotizar tareas:
+Restyling general
+Upgrade de estilo
+Optimizar imagenes de catalogo y nombres
+Plantear imagens distintas para productos que repiten foto
+Plantear una manera mas entendible de nombres para los prductos
+SEO aparte
+LAUTING: cotizar restiling basado en el documento de discord- Basico + Basico mas 4hs + Basico mas 8hs  son 3 sitios. Cotizar aparte update de SEO
+TRANSMEJ: migrar a prod 
+COCCHIOLA: Hablar con Mati por faltantes
+PROYECTO IA: prepara el prompt para que Mati puede armar  el proyecto con cierta coherencia para integrar con la nuetra
+MAQUIPHENOL: Etapa 1 backup de maquiphenol.com y migracion de tienda afuera del subdominio. CONFIRMADO MIGRACIONES 
+IQC: subir cambios
+CORDON ANDINO: Nueva pieza
+ IQC: ver cambios y ajustes
+MAQUIPHENOL:  primero retina
+aprobado restyling Tiendanube tienda.maquipnenol.com esperando material
+ESTADO DE CUENTA:
+NEXA: Presupuesto rehacer https://nexa.com.ar/ a medida y wordpress
+MICROPLAST: presupuesto lo antes posible
+OSPICAL: ver email de lista de proveedores + PDF preventivo 
+LIBRERIA BAHIA: Cotizar contenidos x 4,6 y 8 piezas + 1 historia (FB + IG) + mantenimiento web de 2 sitios (SEO y separado mantenimiento WEB)
+FAEN: $40k aprobado - whatsapp flotante REGISTRAR FACTURAR
+ASCENSION: error en CMS y envio de mails
+IQC: Modificaciones web por achicamiento - ver email
+IEA: One page  + 3 o 4 paginas separadas COTIZAR
+CORDON ANDINO: piezas primavera
+PRESUPUESTO COLLINS: los dos sitios ya presupuestados + Collins
+COCCHIOLA: mièrcoles ideal jueves sirve
+Slider mas lindo y ancho completo
+Meter varias imágenes en sobre nosotros
+Se espera que envíen pedido de cambios y carga de productos
+GLOBAL HUMANITARIA: Revisar como quedo Global y ver el otro dominio a ver si ya tenemos data en Search console
+ATE: Nuevo modulo de viviendas URGENTE
+PM70: se va a comprar el tema para actualizarlo y pasar a PHP8
+VENTRY: Hacer edicion del video de matias
+ROIGACADEMY: Tareas pendientes Clickup
+PM70: MANDAR MAIL - aprobado mantenimiento web 
+META SOLUTIONS: (Fer) cotizar pack web + imagen corporativa
+FAEN: Cotizar pedido por email
+OFFGRID: cotizacion ver hilo - 4 ssecciones - catalogo - simulador
+BACKUPS: reconfigurar backups ATE, GamaDigital
+DERMOESTETICA: cotizar hoy
+AERATION: Avisar que ya estan los folletoshttps://drive.google.com/open?id=1zJ7iPqWz8P7L-ciook-lneKfvvzd3u_3&usp=drive_fs
+PUROEQUILIBRIO: Ver si sale con un cloudflare del cliente
+BORSON: migracion nuevo server + Mesi ARD
+TWIST: pieza nueva
+
+ATE: Eliminar hoteles
+EASYLIVING: aprobado mantenimiento web unica vez 
+
+
+
+FEES ----------------------------
+MT - Mantenimiento Granotec regional
+MT - Mantenimiento Summit AR ES
+MT - Mantenimiento Summit AR EN
+MT - Mantenimiento Summit PY
+MT - ARD Marketing 
+MT - Mantenimiento Buceo
+GT - Mantenimiento Pistas Karaoke
+		
+
+
+
+
+
+
+
+Patricia Canén
+(+598) 99 255 841
+canenpatricia@gmail.com
+vimeo.com/basicoproducciones
+https://www.linkedin.com/in/patricia-can%C3%A9n-326796201/overlay/contact-info/
+
+agustin@basicoproducciones.com
+https://vimeo.com/basico
+
+
+28031672
+69755

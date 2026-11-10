@@ -1,0 +1,142 @@
+Base
+https://docs.google.com/document/d/11AivcZw2pe716xdCNjXV0VPm2B6EU6EJKJqC78TJ7VE/edit
+
+Granotec EC					https://www.granotec.com.ec/wp-admin/
+https://docs.google.com/document/d/1eos5BiU2AW-8aq9yL1ZlKuECHr_znv7ooclryjsR4GI/edit
+
+Summit Agro PE				https://summit-agro.com/pe/es/wp-admin/
+https://docs.google.com/document/d/1bhzVndlmAz2XR0O4cPxQwIGp0g3NoUFM4nV9GRzcmQQ/edit
+
+Summit Agro CL				https://summit-agro.com/cl/es/wp-admin/
+https://docs.google.com/document/d/1rNeV6goCcn9CN9PlEFpEI0xOW7o4OPoOks2wnbJRA9M/edit
+user: agroadmin
+pass: CfdAoLs6M$3xM(0l1O1%uJUu
+
+DA Valores					https://davalores.com.ar/wp-admin/
+https://docs.google.com/document/d/16ffN_pVNmxzL-L29QOTaKEieH95IxJlP4Q65iY-eE4o/edit
+user: da_admin
+pass: yyKly6QXvsPXiP
+
+Tango Asset					https://tangoasset.com.ar/wp-admin/
+https://docs.google.com/document/d/1CU7FZA2FWfGLAjesTWGvh_JELEDuBbCzOriT4qSdaH8/edit
+user: da_admin
+pass: yyKly6QXvsPXiP
+
+Easy Living					https://easyliving.com.ar/wp-admin/
+https://docs.google.com/document/d/1P_HNWi3J7uTtdeF89uONl0mZLY9P8vmjm3gmPjn6x4g/edit
+user: Desarrollo
+pass: yITlzu!avyfAAYQ43mDMR(sL
+
+PM70						https://www.pm70.com.ar/wp-admin/
+https://docs.google.com/document/d/1jdWDaeKGqg3TO9t_Q8-G7GGiZdVnBQGF3rzb3dwTcgU/edit
+user: pm70
+pass: dMgV3zuD
+
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+
+* SITIOS *
+
+Summit Agro AR [ES]			https://summit-agro.com/ar/es/wp-admin/
+https://docs.google.com/document/d/18QdrGNT3ePWRMOy_MUdauNv0TwsKW7iY7s_bxyzsD5U/edit
+user: agroadmin
+pass: Agro1920
+
+Summit Agro AR [EN]			https://summit-agro.com/ar/en/wp-admin/
+https://docs.google.com/document/d/118JljtGndkvPNehTgGOnza_ryFSE7td7uMT3OR4obF0/edit
+user: agroadmin
+pass: Agro1920
+
+Summit Agro PY				https://summit-agro.com/py/es/wp-admin/
+https://docs.google.com/document/d/127e5Dc48zEFhmsoLH2UxqjLCh9ijpxAdhDskoeKGRxo/edit
+user: agroadmin
+pass: Agro1920
+
+ARD SA						https://ard-sa.com.ar/wp-admin/
+https://docs.google.com/document/d/1JPJHtcZXaFHViic7XsYT9icp7v6ArPFZWsLiaJxbWnM/edit
+user: rosho
+pass: gP@mtqyzzls8%4eVAzysbciY
+
+Buceo						https://b-u-c-e-o.com.ar/wp-admin/
+https://docs.google.com/document/d/1dPwOfQK_Ndqb7Kmn_8ugumBo3Aefw9-Mqut1CXfV8fQ/edit
+user: admin_buceo
+pass: rt45urt45fhj456gh4
+
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+
+* MANTENIMIENTO WORDPRESS *
+
+1 Tener instalados los plugins necesarios.
+	[Plugins --> Plugins instalados]
+	Chequear que esten instalados y actualizados.
+	- UpdraftPlus - Backup/Restore [Backups] [by TeamUpdraft, DavidAnderson]
+	- WP Downgrade | Specific Core Version [Version WordPress] [by Reisetiger]
+	- WP Rollback [Version Plugin/Tema] [by GiveWP.com]
+
+2 Chequeo / configuracion backups.
+	[UpdraftPlus --> Copia de seguridad y restauracion]
+	Chequear que se esten haciendo los backups.
+	Crear una nueva copia (Base + archivos).
+
+3 Update de plugins.
+	[Inicio --> Actualizaciones]
+	Actualizar de a uno y testeando el sitio en cada update.
+	Si se rompe el algo, hacer rollback de ese plugin.
+
+4 Update de temas.
+	[Inicio --> Actualizaciones]
+	Actualizar de a uno y testeando el sitio en cada update.
+	Tener cuidado en caso que exista un child.
+	Si se rompe el algo, hacer rollback de ese tema.
+
+5 Update de WordPress.
+	[Inicio --> Actualizaciones]
+	Chequeo completo del sitio.
+	Si se rompe el algo, hacer rollback de la version de WordPress.
+
+6 Nuevo backup.
+	[UpdraftPlus --> Copia de seguridad y restauracion]
+	Si despues de eso anda todo, Crear una nueva copia (Base + archivos).
+	Eliminar el anteúltimo backup (del punto 2).
+
+7 Cache.
+	[WP Fastest Cache --> Borrar el cache]
+	Borrar cache del sitio (Vaciar toda el cache).
+
+8 SMTP.
+	[Contact Form 7 Database / WPForms Database]
+	Chequear envio de forms y almacenamiento en base de datos.
+	[Easy WP SMTP / WP Mail SMTP]
+	Chequear que funcionen los SMTP.
+
+9 Wordfence
+	[Wordfence --> Analizar --> Nueva exploración]
+	Realizar analisis y ver que este todo bien.
+
+10 Anti-Malware
+	[Anti-Malware --> Descargar actualizaciones]
+	Chequear por actualizaciones.
+	[Anti-Malware --> Escaneo completo]
+	Chequear que salga bien el escaneo.
+
+11 Search Console
+	Que tenga sitemaps cargados.
+	Estado de indexacion (resolver problemas).
+	Solicitar indexacion de paginas importantes.
+
+--------------------------------------------------------------------------
+
+Summit Agro AR [ES]
+- backups semanales
+- envio SMTP
+
+Summit Agro AR [EN]
+- envio SMTP
+
+Summit Agro PY
+- envio SMTP
+
+ARD SA
+
+Buceo
