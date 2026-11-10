@@ -11,8 +11,8 @@ Guiar la inspección metódica de un sitio web integrando datos de **Google Sear
 ## 🏗️ Autenticación & Conexión Oficial a Google APIs
 
 Las consultas a Google Search Console y servicios asociados de Google se realizan **exclusivamente por vía de API oficial** utilizando credenciales OAuth2 / cuentas de servicio disponibles:
-- **Tokens de Usuario:** `.output/tokens/google_token.json` (o `.output/tokens/search_console_token.json`).
-- **Client Secrets:** `.output/docs/client_secret_*.json`.
+- **Tokens de Usuario:** `.output/Tokens/google_token.json` (o `.output/Tokens/search_console_token.json`).
+- **Client Secrets:** `.output/Docs/client_secret_*.json`.
 - **Alcances (*Scopes*) Requeridos:**
   ```python
   SCOPES = [

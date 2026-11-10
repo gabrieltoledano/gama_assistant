@@ -4,7 +4,7 @@ from googleapiclient.discovery import build
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-creds = Credentials.from_authorized_user_file('.output/tokens/google_token.json')
+creds = Credentials.from_authorized_user_file('.output/Tokens/google_token.json')
 drive = build('drive', 'v3', credentials=creds)
 
 files_to_check = [

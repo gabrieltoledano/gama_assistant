@@ -22,6 +22,11 @@ Según el pedido del usuario, el Orquestador activa el rol correspondiente ubica
 - **Cuándo activar:** Desarrollo de software, APIs, integraciones en n8n, scripts de automatización en Python, diseño de bases de datos MySQL, auditoría SEO técnica y testing (QA).
 - **Salida obligatoria:** Código fuente del proyecto y documentación técnica en [`.output/docs/`](file:///.output/docs/).
 
+### 4. 📋 Project Manager (PM) & Seguimiento de Trabajos → [`pm.md`](file:///.agents/agents/pm.md)
+- **Cuándo activar:** Invocación explícita como **"pm"** o **"PM"**, gestión/seguimiento de trabajos en Google Sheets, altas/modificaciones de trabajos, consulta de prioridades, deadlines críticos y bitácoras de avance.
+- **Skill obligatoria:** [`seguimiento-trabajos`](file:///.agents/skills/seguimiento-trabajos/SKILL.md).
+- **Fuente de la verdad:** Planilla Google Sheets de Trabajos.
+
 ---
 
 ## 🚀 Principios Operativos Inmutables

@@ -16,7 +16,7 @@ Al auditar o corregir cualquier pieza, aplicar siempre esta cadena de mando:
 
 1. **Usuario / Director del Estudio (Máxima Prioridad):** Cualquier indicación, formato o estilo solicitado en el prompt prevalece sobre todo lo demás.
 2. **Sugerencias / Pedidos Explícitos del Cliente:** Requerimientos puntuales enviados por el cliente para el período.
-3. **Perfil del Cliente (`profile.md`):** Reglas base de marca, marcas comercializadas, tono y formatos acordados.
+3. **Perfil del Cliente (`.output/Clientes/[Cliente].md`):** Reglas base de marca, marcas comercializadas, tono y formatos acordados (ubicado centralizadamente en `.output/Clientes/`).
 4. **Criterio Profesional del Agente (Mínima Prioridad):** Buenas prácticas de social media y copywriting.
 
 *(Ejemplo: Si `profile.md` estipula voseo argentino pero el Usuario o el Cliente piden redactar de "tú", se aplica obligatoriamente el pedido superior).*

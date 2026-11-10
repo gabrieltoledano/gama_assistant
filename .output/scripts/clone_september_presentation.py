@@ -29,7 +29,7 @@ slides = pres.get('slides', [])
 print(f"Total diapositivas: {len(slides)}")
 
 # Guardar estructura en json temporal para inspección rápida
-with open('.output/scripts/cloned_slides_structure.json', 'w', encoding='utf-8') as f:
+with open('.output/Scripts/cloned_slides_structure.json', 'w', encoding='utf-8') as f:
     json.dump(slides, f, ensure_ascii=False, indent=2)
 
 print("Estructura guardada en cloned_slides_structure.json")

@@ -1,7 +1,7 @@
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-creds = Credentials.from_authorized_user_file('.output/tokens/google_token.json')
+creds = Credentials.from_authorized_user_file('.output/Tokens/google_token.json')
 drive_service = build('drive', 'v3', credentials=creds)
 
 piece_folders = {

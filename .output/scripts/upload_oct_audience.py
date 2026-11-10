@@ -5,7 +5,7 @@ from googleapiclient.http import MediaFileUpload
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.append(os.path.abspath('.'))
-sys.path.append(os.path.abspath('.output/scripts'))
+sys.path.append(os.path.abspath('.output/Scripts'))
 
 from auth_google import get_drive_service
 

@@ -4,7 +4,7 @@ from googleapiclient.discovery import build
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-creds = Credentials.from_authorized_user_file('.output/tokens/google_token.json')
+creds = Credentials.from_authorized_user_file('.output/Tokens/google_token.json')
 slides = build('slides', 'v1', credentials=creds)
 pres_id = '17YLNh4oFEy-HY3J8ijlc_aRXhBrYU8ZQtzelnv9YdIQ'
 

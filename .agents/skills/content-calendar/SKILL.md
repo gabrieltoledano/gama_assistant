@@ -97,8 +97,8 @@ Toda pestaña mensual de calendario (`Cal MM-YY`) se estructura estrictamente en
 
 ## 📋 Flujo de Trabajo Operativo
 
-### 1. Lectura de Parámetros (`.output/Marketing/[Cliente]/profile.md`)
-- Obtener el Spreadsheet ID del cliente, tono de voz, cuota mensual y particularidades de marca.
+### 1. Lectura de Parámetros (`.output/Clientes/[Cliente].md`)
+- Obtener el Spreadsheet ID del cliente, tono de voz, cuota mensual y particularidades de marca desde `.output/Clientes/[Cliente].md` (o fallback legacy `.output/Marketing/[Cliente]/profile.md`).
 
 ### 2. Edición o Corrección de Celdas Existentes (Quirúrgica)
 - Identificar la fila (`ID`) y la columna (`A` a `P`) objetivo.

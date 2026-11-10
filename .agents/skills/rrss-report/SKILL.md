@@ -12,7 +12,7 @@ Generar y presentar informes mensuales ejecutivos de métricas y rendimiento en 
 
 ## 🏢 Regla de Negocio Crítica: Origen de la Cuenta / Cliente
 
-Antes de crear o ubicar cualquier informe, se debe verificar el perfil del cliente (`.output/Marketing/[Cliente]/profile.md`):
+Antes de crear o ubicar cualquier informe, se debe verificar el perfil del cliente en `.output/Clientes/[Cliente].md` (o fallback legacy `.output/Marketing/[Cliente]/profile.md`):
 
 ### 1. Clientes gestionados para Roig Digital (Ej: RAPA SACIF)
 * **Modalidad de Creación:** **CLONACIÓN OBLIGATORIA** del informe del mes inmediato anterior (ej: clonar Agosto para generar Septiembre).

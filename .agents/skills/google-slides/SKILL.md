@@ -13,9 +13,9 @@ Generar presentaciones profesionales en **Google Slides** listas para presentar 
 ## 🏗️ Arquitectura de Autenticación & Acceso a Google Workspace
 
 Las operaciones sobre Google Slides y Google Drive se realizan mediante **OAuth2 User Authorization** utilizando las credenciales y tokens almacenados en:
-- **Tokens:** `.output/tokens/google_token.json`
-- **Client Secrets:** `.output/tokens/client_secret.json`
-- **Módulo Centralizado:** `.output/scripts/auth_google.py`
+- **Tokens:** `.output/Tokens/google_token.json`
+- **Client Secrets:** `.output/Tokens/client_secret.json`
+- **Módulo Centralizado:** `.output/Scripts/auth_google.py`
 - **Alcances (*Scopes*) Requeridos:**
   ```python
   SCOPES = [
@@ -57,7 +57,7 @@ Toda presentación y asset visual de Marketing debe estructurarse obligatoriamen
    - *Ejemplo:* `RAPA - Calendario Septiembre 2026 RRSS.gslides`
 2. **Sincronización con Google Sheets:**
    - Los copys, fechas, formatos y metadatos se leen directamente desde la pestaña `Cal MM-YY` de Google Sheets del cliente.
-   - El enlace de la presentación creada/actualizada se registra en el perfil del cliente (`profile.md`) y en Google Drive.
+   - El enlace de la presentación creada/actualizada se registra en el perfil del cliente (`.output/Clientes/[Cliente].md`) y en Google Drive.
 3. **Subcarpetas de Piezas y Versionado (`vNNN`):**
    - La penúltima carpeta corresponde a la fecha y número de pieza: `{YYYY}-{MM}_{NUMERO DE PIEZA}` (ej: `2026-09_02/`).
    - **Subcarpeta de Versión Obligatoria:** Dentro de cada carpeta de pieza se organizan subcarpetas de versión con formato `v{NNN}` (ej: `v001/`, `v002/`, `v003/`).
@@ -167,9 +167,9 @@ Para insertar imágenes alojadas en Google Drive dentro de Google Slides vía AP
    - **Selección de Versión:** Inspeccionar las subcarpetas `vNNN/` (ej: `v001/`, `v002/`) y seleccionar **automáticamente la última versión disponible** (la de mayor numeración), salvo indicación en contrario. Extraer los IDs de Drive de sus imágenes/videos.
 3. **Generación o Actualización de Presentación:**
    - Buscar o crear el archivo `{CLIENTE} - Calendario {MES} {AÑO} RRSS.gslides` dentro de `{CLIENTE}/{YYYY}-{MM}/`.
-   - Ejecutar el script generador de diapositivas en `.output/scripts/`:
+   - Ejecutar el script generador de diapositivas en `.output/Scripts/`:
      ```bash
-     python .output/scripts/generate_rapa_slides.py
+     python .output/Scripts/generate_rapa_slides.py
      ```
 4. **Edición Quirúrgica de Presentaciones Existentes:**
    - Para cambios puntuales de assets o textos en presentaciones ya creadas, **NO redibujar ni vaciar la presentación**.

@@ -30,7 +30,7 @@ def get_google_credentials():
     if not os.path.exists(TOKEN_PATH):
         raise FileNotFoundError(
             f"No se encontró el token de usuario en '{TOKEN_PATH}'. "
-            "Ejecutá 'python .output/scripts/google_login.py' para autenticar tu cuenta personal."
+            "Ejecutá 'python .output/Scripts/google_login.py' para autenticar tu cuenta personal."
         )
 
     with open(TOKEN_PATH, 'r', encoding='utf-8') as f:
@@ -56,7 +56,7 @@ def get_google_credentials():
         except Exception as e:
             raise RuntimeError(
                 f"Error refrescando el token OAuth2: {e}. "
-                "Ejecutá 'python .output/scripts/google_login.py' para reautenticar."
+                "Ejecutá 'python .output/Scripts/google_login.py' para reautenticar."
             )
 
     return creds
@@ -85,3 +85,8 @@ def get_gmail_service():
     """Retorna cliente de Gmail API v1."""
     creds = get_google_credentials()
     return build('gmail', 'v1', credentials=creds)
+
+def get_search_console_service():
+    """Retorna cliente de Google Search Console (Search Console API v1 / webmasters v3)."""
+    creds = get_google_credentials()
+    return build('searchconsole', 'v1', credentials=creds)

@@ -13,7 +13,7 @@ Permitir la generación bajo demanda de archivos PDF profesionales a partir de c
 ## 🛠️ Herramienta y Script de Conversión
 
 La conversión se realiza mediante el motor local en Python ubicado en:
-📁 [`.output/scripts/md_to_pdf.py`](file:///.output/scripts/md_to_pdf.py)
+📁 [`.output/Scripts/md_to_pdf.py`](file:///.output/Scripts/md_to_pdf.py)
 
 El script utiliza el motor headless del navegador instalado (Google Chrome o Microsoft Edge) para garantizar un renderizado tipográfico limpio, tablas sin desbordes, formato A4 con márgenes adecuados y compatibilidad total con emojis y código.
 
@@ -26,11 +26,11 @@ El script utiliza el motor headless del navegador instalado (Google Chrome o Mic
 
 2. **Ejecutar la conversión por consola:**
    ```bash
-   python .output/scripts/md_to_pdf.py "ruta/al/archivo.md"
+   python .output/Scripts/md_to_pdf.py "ruta/al/archivo.md"
    ```
    *Opcional: Si se desea una ruta o nombre de salida específico:*
    ```bash
-   python .output/scripts/md_to_pdf.py "ruta/al/archivo.md" -o "ruta/al/destino.pdf"
+   python .output/Scripts/md_to_pdf.py "ruta/al/archivo.md" -o "ruta/al/destino.pdf"
    ```
 
 3. **Verificación y Entrega:**

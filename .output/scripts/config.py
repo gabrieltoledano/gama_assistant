@@ -4,7 +4,7 @@ from pathlib import Path
 # Cargar .env de la raíz si python-dotenv está disponible
 try:
     from dotenv import load_dotenv
-    # Buscar el .env en la raíz del proyecto (2 niveles arriba de .output/scripts)
+    # Buscar el .env en la raíz del proyecto (2 niveles arriba de .output/Scripts)
     _root_env = Path(__file__).resolve().parent.parent.parent / '.env'
     if _root_env.exists():
         load_dotenv(dotenv_path=_root_env)
