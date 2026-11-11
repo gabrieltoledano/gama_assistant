@@ -32,6 +32,16 @@ Este es el **único archivo manual que se configura por proyecto** para definir 
 
 ---
 
+## 🔐 Configuración de Entorno & Credenciales (.env)
+
+Toda la configuración técnica sensible y dependiente de cada usuario está centralizada en el archivo local [`.env`](file:///.env) en la raíz (ignorado por Git):
+- **Base de Datos Local:** Host, puerto, base, usuario y contraseña de cada desarrollador.
+- **Autenticación Google Workspace (GLOBAL):** Los scripts leen el token de autenticación directamente desde el directorio global del usuario (`~/.gemini/config/google_workspace/tokens/google_token.json`). No se guardan ni duplican tokens dentro del proyecto.
+- **IDs de Recursos Oficiales:** Planillas maestras y carpetas de Drive compartidas.
+- **Plantilla para Nuevos Integrantes:** Al sumar a otro colaborador (ej. Maxi), se crea su entorno copiando [`.env.example`](file:///.env.example) como `.env` y completando sus accesos particulares.
+
+---
+
 ## 💻 Stack Tecnológico (Aplica a proyectos con Desarrollo Web)
 
 - **Backend:** PHP 8.4 Vanilla (POO / Modular) — Sin frameworks pesados de terceros.

@@ -39,10 +39,17 @@ Según el pedido del usuario, el Orquestador activa el rol correspondiente ubica
    - El equipo de desarrollo **NO posee ejecutable local de PHP**. No intentar correr comandos `php` por terminal local.
    - Toda ejecución de scripts por consola, utilidades o consultas debe realizarse mediante **Python**.
 
-3. **Bitácora Viva del Proyecto (`.output/master.md`):**
+3. **Gestión de Configuración Personal & Credenciales (`.env` vs `.env.example`):**
+   - **Toda variable de configuración personal vive exclusivamente en `.env`** en la raíz del proyecto.
+   - Cada desarrollador (vos, Maxi) mantiene su propio archivo `.env` local (ignorado por Git) para credenciales de bases de datos y configuraciones específicas de su entorno.
+   - **Google Workspace es 100% GLOBAL:** Los tokens de autenticación de Google de cada desarrollador se almacenan y consumen directamente desde su perfil de usuario (`~/.gemini/config/google_workspace/tokens/google_token.json`), sirviendo para todos los proyectos sin duplicarse dentro del repositorio.
+   - **`.env.example`** es la plantilla oficial versionada en Git que define qué variables existen.
+   - Nunca registrar claves personales, contraseñas ni tokens en archivos dentro de `.agents/` ni subirlos a Git.
+
+4. **Bitácora Viva del Proyecto (`.output/master.md`):**
    - El estado del proyecto, roadmap y backlog se gestionan en [`.output/master.md`](file:///.output/master.md).
 
-4. **Idioma & Comunicación:**
+5. **Idioma & Comunicación:**
    - Responder siempre en **Español de Argentina**, manteniendo un lenguaje claro, técnico, directo y sin texto de relleno.
 
 ---

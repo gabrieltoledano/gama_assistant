@@ -18,8 +18,18 @@ from datetime import datetime
 import gspread
 from google.oauth2.credentials import Credentials
 
-SPREADSHEET_ID = "1UQ8aNZJp4_MCc_XDWztUzQNWVk_Hy-KLehBXaaHfT58"
-TOKEN_PATH = os.path.join(os.path.dirname(__file__), "..", "Tokens", "google_token.json")
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(__file__), "..", "..", ".env"))
+except ImportError:
+    pass
+
+try:
+    from config import TOKEN_PATH
+except (ImportError, ValueError):
+    from .config import TOKEN_PATH
+
+SPREADSHEET_ID = os.getenv("GOOGLE_SHEET_TRABAJOS_ID", "1UQ8aNZJp4_MCc_XDWztUzQNWVk_Hy-KLehBXaaHfT58")
 
 PRIORITY_MAP = {
     "Urgente": 0,
