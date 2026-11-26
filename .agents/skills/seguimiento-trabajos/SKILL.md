@@ -25,8 +25,9 @@ description: Procedimiento operativo y asistente para el seguimiento y gestión 
      3. `Pausado`
      4. `Finalizado`
      5. `Cancelado`
-   - Regla general: 1 Fila = 1 Trabajo.
-   - Trabajos en etapas: Se crea una fila por cada etapa con su propio deadline independiente (ej: `[Cliente] - [Nombre del trabajo] (Etapa 1)`).
+   - **Regla general (1 Fila = 1 Trabajo):** por defecto, todo trabajo es una sola línea.
+   - **Etapas y Deadlines intermedios:** si el trabajo tiene varias etapas, se gestionan en la **bitácora** de la misma fila, actualizando la columna `Deadline` a medida que se cumplen las metas intermedias y conservando el **deadline general final en la bitácora** para tenerlo a mano.
+   - **Única excepción para dividir en líneas separadas:** cuando una tarea o etapa específica la debe realizar **otra persona** (`Dev` distinto), se crea una línea separada para poder asignarla a ese responsable.
 
 3. **Modificaciones Quirúrgicas (Prohibido Redibujar):**
    - **Nunca** borrar la pestaña ni reescribir filas enteras que no hayan cambiado.
@@ -172,4 +173,5 @@ Se dispone del script Python local [trabajos_manager.py](file:///w:/gama_assista
 - **Sincronización de listas:** mantener sincronizadas las listas de `Referencias` (Agencias/Clientes) y `Staff`/`Devs` entre la planilla de `Trabajos` y la de `Cuenta Corriente` (`152rKPxcXRo-Z1W1th6yMygnQ_OpQ_qJ_SC7ttlsDY7I`).
 - **Bitácora de presupuesto:** cuando se conozca el monto presupuestado de un trabajo, registrarlo en la **nota de la columna I (`Descripción`)** para reutilizarlo en Cuenta Corriente.
 - **Valores por defecto:** si no se informa responsable (`Dev`), asumir **`Gabi`**; si no se informa `Prioridad`, asumir **`Normal`**.
-- **Alta simultánea al aprobarse un trabajo:** todo trabajo en `Trabajos` está aprobado. Cuando un presupuesto/trabajo se apruebe, crear **simultáneamente** su registro en `Trabajos` y su registro en la hoja del año en curso (`2026`) de Cuenta Corriente siguiendo [cuenta-corriente/SKILL.md](file:///w:/gama_assistant/.agents/skills/cuenta-corriente/SKILL.md). Si falta algún dato indispensable (importe, agencia, staff), pedirlo proactivamente antes de cargar.
+- **Alta en Cuenta Corriente al aprobarse un trabajo:** todo trabajo en `Trabajos` está aprobado. Cuando un presupuesto/trabajo principal se apruebe, crear su registro en `Trabajos` y en la hoja del año en curso (`2026`) de Cuenta Corriente siguiendo [cuenta-corriente/SKILL.md](file:///w:/gama_assistant/.agents/skills/cuenta-corriente/SKILL.md). **Excepción:** no necesariamente todo trabajo agregado en `Trabajos` debe registrarse en CC, ya que puede tratarse de un sub-trabajo o etapa separada (ej. `Migración de sitio` asignada a otra persona) que forma parte de un presupuesto ya registrado en CC.
+- **Código de colores por operación:** todo trabajo **nuevo** agregado se pinta con fondo suave **amarillo** (`#fff2cc`), y todo trabajo **modificado** se pinta con fondo suave **celeste** (`#cfe2f3`).

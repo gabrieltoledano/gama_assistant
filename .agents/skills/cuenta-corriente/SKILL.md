@@ -46,7 +46,9 @@ Al pie de la lista (luego de 2 filas vacías) se encuentran:
 1. **Modificaciones Quirúrgicas e Inserción de Filas:**
    - Usar `gsheets` CLI (`gsheets readonly read`, `gsheets mutate write`, `gsheets mutate insert-rows`, `gsheets mutate notes`).
    - **Nunca** sobrescribir la hoja completa ni borrar pestañas existentes.
-   - Al agregar un nuevo trabajo o movimiento, **insertar la fila antes de los resúmenes del pie**, copiando formato y bordes de la fila anterior, manteniendo fórmulas (`Pendiente`, `Saldo 1`, `Saldo 2`), selectores (`Data Validation`) y el alternado de color por mes (meses impares blanco, meses pares gris muy clarito), y verificando que las fórmulas `SUMIF` del resumen al pie sigan abarcando hasta la última fila de datos.
+   - **Sin renglones vacíos intermedios:** cuidar siempre que no queden filas vacías entre medio de filas con contenido; los únicos renglones de espacio permitidos son los que están antes de los resúmenes del pie.
+   - Al agregar un nuevo trabajo o movimiento, **insertar la fila antes de los resúmenes del pie**, copiando formato y bordes de la fila anterior, manteniendo fórmulas (`Pendiente`, `Saldo 1`, `Saldo 2`), selectores (`Data Validation`), y verificando que las fórmulas `SUMIF` del resumen al pie sigan abarcando hasta la última fila de datos.
+   - **Código de colores por operación:** todo lo que se agregue **nuevo** se pinta con fondo suave **amarillo** (`#fff2cc`), y todo lo que se **modifique** se pinta con fondo suave **celeste** (`#cfe2f3`).
 
 2. **Clientes Propios:**
    - Si el cliente es propio de GamaDigital, en la columna `B` (`Agencia`) va **`GamaDigital`**.
@@ -74,7 +76,7 @@ Al pie de la lista (luego de 2 filas vacías) se encuentran:
 
 7. **Integración con `Trabajos` (`pm`):**
    - Mantener sincronizadas las listas de `Referencias` (Agencias/Clientes) y `Staff` entre esta planilla y la de `Trabajos` (`1UQ8aNZJp4_MCc_XDWztUzQNWVk_Hy-KLehBXaaHfT58`).
-   - Cuando se apruebe un trabajo, crear **simultáneamente** su registro en `Trabajos` y su registro en la hoja del año en curso (`2026`) de Cuenta Corriente, tomando el monto presupuestado si está disponible o pidiendo proactivamente los datos faltantes.
+   - Cuando se apruebe un trabajo principal, crear su registro en `Trabajos` y en `2026` de Cuenta Corriente, tomando el monto presupuestado si está disponible o pidiendo los datos faltantes. **Excepción:** no es obligatorio registrar en CC un trabajo agregado en `Trabajos` si es un sub-trabajo o etapa separada (ej. `Migración de sitio` asignada a otra persona) que forma parte de un presupuesto ya registrado en CC.
 
 8. **Abonos Fijos Mensuales:**
    - **Fuente de conocimiento:** pestaña `Abonos vigentes` de la planilla de Cuenta Corriente.
