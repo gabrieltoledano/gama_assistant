@@ -1,0 +1,35 @@
+html, body {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+}
+
+h1, h2, h3, h4, h5, h6, p, li, td, th, strong, em, b, i {
+  color: #111111 !important;
+}
+
+a {
+  color: #0969da !important;
+}
+
+code, pre {
+  background-color: #f6f8fa !important;
+  color: #111111 !important;
+}
+
+table, th, td {
+  border-color: #d0d7de !important;
+}
+
+th {
+  background-color: #f6f8fa !important;
+}
+
+blockquote {
+  background-color: #f6f8fa !important;
+  color: #111111 !important;
+  border-left-color: #d0d7de !important;
+}
+
+blockquote * {
+  color: #111111 !important;
+}

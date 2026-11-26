@@ -32,6 +32,9 @@ description: Procedimiento operativo y asistente para el seguimiento y gestión 
    - **Nunca** borrar la pestaña ni reescribir filas enteras que no hayan cambiado.
    - Toda actualización de estado, fecha o alcance se hace celda por celda utilizando los scripts auxiliares o llamadas API focalizadas.
 
+4. **Identificación por Nombre de Empresa (Sin Código Previo):**
+   - Si el usuario menciona un trabajo por su nombre de empresa (sin indicar el código `T-XXX`) y no se puede identificar con certeza cuál es —ya sea porque existen múltiples trabajos para esa empresa o porque se supone que podría ser uno distinto al que existe en la planilla—, **preguntar al usuario a qué trabajo se refiere** antes de actuar (el usuario responderá con el código correspondiente).
+
 ---
 
 ## 📋 Estructura de la Hoja `Trabajos`
