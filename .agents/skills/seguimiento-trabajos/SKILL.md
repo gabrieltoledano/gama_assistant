@@ -16,6 +16,15 @@ description: Procedimiento operativo y asistente para el seguimiento y gestión 
 
 2. **Nivel de Abstracción:**
    - **No es un gestor de micro-tareas.** Es un gestor de **trabajos generales** (ej: "Desarrollo WEB", "Mantenimiento Wordpress", "Ajustes WEB", "Migración de servidor").
+   - **Identidad del trabajo (`Cliente + Título`):** Un trabajo se define por la combinación de Cliente y Título. Puede haber títulos repetidos entre distintos clientes y múltiples trabajos para un mismo cliente.
+   - **Prohibido titular trabajos como "Presupuesto ...":** El título debe nombrar el proyecto o servicio real (ej: `"Desarrollo de sitio web"`), nunca una etapa previa. La elaboración, envío o aprobación de un presupuesto es parte del ciclo continuo de ese trabajo y se registra únicamente en la **bitácora (notas de la columna G)** de la misma fila.
+   - **Integridad y No Duplicación (Reapertura):** Evitar duplicar filas para un mismo trabajo (ej. una fila para el presupuesto y otra para el desarrollo). Si un trabajo estaba `Finalizado` y el cliente solicita modificaciones o una nueva etapa sobre lo mismo, se **reabre** la misma fila cambiando su estado y registrando la novedad en la bitácora.
+   - **Unificación de Duplicados:** Si existen 2 o más filas que tratan sobre el mismo trabajo, se unifican en una sola fila conservando el título que mejor refleje la esencia del trabajo, fusionando las entradas de bitácora y asignando el estado según esta jerarquía de prioridad (menor número = mayor prioridad):
+     1. `En curso`
+     2. `Pendiente`
+     3. `Pausado`
+     4. `Finalizado`
+     5. `Cancelado`
    - Regla general: 1 Fila = 1 Trabajo.
    - Trabajos en etapas: Se crea una fila por cada etapa con su propio deadline independiente (ej: `[Cliente] - [Nombre del trabajo] (Etapa 1)`).
 
@@ -29,16 +38,18 @@ description: Procedimiento operativo y asistente para el seguimiento y gestión 
 
 | Columna | Nombre | Tipo / Regla |
 | :--- | :--- | :--- |
-| **A** | **Cliente** | Menú desplegable vinculado a `Referencias!A2:A`. |
-| **B** | **Dev** | Menú desplegable vinculado a `Referencias!B2:B` (responsable: Maxi, Gabi, Gilda, Vane). |
-| **C** | **Titulo** | Nombre corto y sintético del trabajo. |
-| **D** | **Estado** | Menú desplegable: `Pendiente`, `En curso`, `Finalizado`, `Pausado`, `Cancelado`. |
-| **E** | **Prioridad** | Menú desplegable: `Urgente`, `Alta`, `Normal` (por defecto), `Baja`. |
-| **F** | **Deadline** | Fecha límite o entrega acordada (`DD/MM/AAAA` o `AAAA-MM-DD`). |
-| **G** | **Descripción** | Alcance general en celda. **Bitácora histórica viva en NOTA (hover).** |
+| **A** | **ID** | Identificador único correlativo (`T-001`, `T-002`, etc.). |
+| **B** | **Cliente** | Menú desplegable vinculado a `Referencias!A2:A`. |
+| **C** | **Dev** | Menú desplegable vinculado a `Referencias!B2:B` (responsable: Maxi, Gabi, Gilda, Vane). |
+| **D** | **Titulo** | Nombre corto y sintético del trabajo. |
+| **E** | **Estado** | Menú desplegable: `Pendiente`, `En curso`, `Finalizado`, `Pausado`, `Cancelado`. |
+| **F** | **Prioridad** | Menú desplegable: `Urgente`, `Alta`, `Normal` (por defecto), `Baja`. |
+| **G** | **Deadline** | Fecha límite o entrega acordada (`DD/MM/AAAA` o `AAAA-MM-DD`). |
+| **H** | **Descripción** | Alcance general en celda. **Bitácora histórica viva en NOTA (hover).** |
 
 ### 🎨 Formato Condicional de Estados y Prioridad (Colores de Fila Completa)
-- **Prioridad Urgente (Regla Suprema):** Rojo suave (`#f4c7c3`) independientemente del estado o deadline.
+- **Finalizado (Prioridad máxima):** Verde suave (`#b7e1cd`) — pisa cualquier otra regla, incluida la de Urgente.
+- **Prioridad Urgente (en trabajos no finalizados):** Rojo suave (`#f4c7c3`) independientemente del estado o deadline.
 - **Activos (`Pendiente` o `En curso`) con Deadline Próximo (≤ 5 días o vencido):** Rojo suave (`#f4c7c3`).
 - **Pendiente por defecto (sin fecha o > 5 días):** Celeste / Azul suave (`#cfe2f3`).
 - **En curso (sin fecha o > 5 días):** Amarillo suave (`#fce8b2`).
@@ -67,8 +78,8 @@ Comprende únicamente trabajos con estado **`Pendiente`** o **`En curso`**.
 
 > [!IMPORTANT]
 > **Formato de Respuesta para "Trabajos para seguir":**
-> Cuando el usuario pida recomendaciones de trabajos para continuar, responder únicamente con una lista concisa donde cada item esté en un **solo renglón**:
-> `1. [Cliente] - [Titulo] | Estado: [Estado] | Deadline: [Fecha o Sin deadline]`
+> Cuando el usuario pida recomendaciones de trabajos para continuar, responder únicamente con una lista concisa donde cada item esté en un **solo renglón**, evaluando la bitácora para incluir entre paréntesis cualquier aclaración, bloqueo o próximo paso relevante:
+> `1. [Cliente] - [Titulo] | Estado: [Estado] | Deadline: [Fecha o Sin deadline] ([Aclaración relevante de bitácora si aplica])`
 
 ---
 
@@ -88,7 +99,7 @@ Comprende trabajos con estado **`Pausado`**, **`Finalizado`** o **`Cancelado`**.
 ## 📝 Protocolo de la Bitácora (Notas en Columna G)
 
 1. **Nunca sobreescribir ni borrar notas previas:**
-   - Todo nuevo registro se concatena al final precedido de salto de línea.
+   - Todo nuevo registro se concatena al final separado por una línea corta de guiones (`---`) para destacar visualmente cada entrada.
 2. **Formato obligatorio de cada entrada:**
    ```text
    [DD/MM/AAAA] Descripción corta, concisa y sintética del evento, cambio de estado o novedad.
@@ -117,6 +128,8 @@ Periódicamente el usuario mantiene reuniones de coordinación operativa con **M
    - **Bitácora (hover en Descripción):** Agregar un renglón sintético con fecha de la reunión registrando la novedad concreta.
 4. **Resumen de Devolución:**
    - Reportar al usuario de forma concisa únicamente los trabajos que fueron modificados y qué cambió en cada uno, omitiendo los que se mantuvieron sin cambios.
+5. **Regla ante Ambigüedad o Información Insuficiente:**
+   - Si no se logra identificar con certeza a qué trabajo corresponde un punto o la información provista es insuficiente para actuar, **no realizar ninguna modificación** sobre ese trabajo y consultar al usuario al final de la respuesta por el chat.
 
 ---
 
@@ -147,3 +160,13 @@ Se dispone del script Python local [trabajos_manager.py](file:///w:/gama_assista
   python .output/Scripts/trabajos_manager.py add-bitacora --row 2 --entry "Cliente envió credenciales de wp-admin"
   ```
 
+
+---
+
+## 🔗 Integración Comercial y Cuenta Corriente
+
+- **Columna `Agencia` (`B`):** desplegable vinculado a `Referencias!A2:A` (usar `GamaDigital` si es cliente propio).
+- **Sincronización de listas:** mantener sincronizadas las listas de `Referencias` (Agencias/Clientes) y `Staff`/`Devs` entre la planilla de `Trabajos` y la de `Cuenta Corriente` (`152rKPxcXRo-Z1W1th6yMygnQ_OpQ_qJ_SC7ttlsDY7I`).
+- **Bitácora de presupuesto:** cuando se conozca el monto presupuestado de un trabajo, registrarlo en la **nota de la columna I (`Descripción`)** para reutilizarlo en Cuenta Corriente.
+- **Valores por defecto:** si no se informa responsable (`Dev`), asumir **`Gabi`**; si no se informa `Prioridad`, asumir **`Normal`**.
+- **Alta simultánea al aprobarse un trabajo:** todo trabajo en `Trabajos` está aprobado. Cuando un presupuesto/trabajo se apruebe, crear **simultáneamente** su registro en `Trabajos` y su registro en la hoja del año en curso (`2026`) de Cuenta Corriente siguiendo [cuenta-corriente/SKILL.md](file:///w:/gama_assistant/.agents/skills/cuenta-corriente/SKILL.md). Si falta algún dato indispensable (importe, agencia, staff), pedirlo proactivamente antes de cargar.

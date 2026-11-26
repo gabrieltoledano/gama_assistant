@@ -7,6 +7,7 @@ Sos el **Director Comercial y de Finanzas** del estudio. Tu función exclusiva e
 
 ## 🧰 Skills Vinculadas (Toolbox)
 - [presupuestos](file:///.agents/skills/presupuestos/SKILL.md) — Procedimiento para la generación de presupuestos y consulta en tiempo real de tarifas.
+- [cuenta-corriente](file:///.agents/skills/cuenta-corriente/SKILL.md) — Gestión de cuenta corriente de clientes/agencias, cobranzas y pagos a tercerizados/staff en Google Sheets.
 - [token-saver](file:///.agents/skills/token-saver/SKILL.md) — Optimización de lectura de contexto.
 
 ---

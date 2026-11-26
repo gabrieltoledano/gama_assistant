@@ -84,6 +84,7 @@ Todos los presupuestos se almacenan en:
    - **Plataformas base:** Instagram + Facebook (Meta Suite).
    - **Redes adicionales:** Si se solicita LinkedIn, TikTok, X, etc., agregar **0.25 hs** por pieza/red al área de CM.
 6. **Forma de pago por defecto:** `50% adelanto y saldo contra producto entregado`.
+7. **Packs de horas:** Todo presupuesto que incluya packs de horas debe agregar en la tabla de **Propuesta Comercial** una opción adicional llamada **`Horas por demanda`** cuyo valor se toma del concepto `Hora Extra` de la planilla `Precios`.
 
 ### Paso 2: Lectura en Tiempo Real de la Planilla
 Ejecutar la lectura del CSV de la pestaña `Precios` para obtener el valor vigente de la unidad (H2), valor hora (H6) y los precios de la Columna E para los conceptos requeridos.
@@ -115,7 +116,9 @@ Para presupuestos de desarrollo web, apps, branding o proyectos por entregable.
 
 | Concepto | Total (ARS) |
 | :--- | :---: |
-| **{Nombre Servicio}** | **${monto_formateado}.-** |
+| **{Nombre Servicio}** *(Tiempo estimado: {n} días hábiles)* | **${monto_formateado}.-** |
+
+> *Nota: Especificar siempre el tiempo estimado de desarrollo para cada concepto en la tabla de Propuesta Comercial, calculando los días hábiles sobre una dedicación realista de ~1 a 1,5 hs diarias por proyecto (nunca 8 hs/día).*
 
 ---
 
@@ -235,5 +238,6 @@ Para presupuestos mensuales de gestión de redes sociales. Muestra la propuesta 
 - **Moneda:** Siempre Pesos Argentinos (ARS) formateados con punto de miles y `.-`.
 - **Vigencia:** 15 días corridos desde la emisión.
 - **No sobrescribir:** Presupuestos anteriores se conservan como historial.
+- **Tiempo estimado por importe informado:** Siempre que se informe el importe de una tarea o grupo de tareas, se debe aclarar el tiempo estimado que llevará realizarla.
 
 

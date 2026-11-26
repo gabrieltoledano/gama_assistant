@@ -110,21 +110,22 @@ def list_trabajos(filter_status=None):
         row_metadata = row_data.get("rowData", [])
         for r_idx, r_val in enumerate(row_metadata):
             cells = r_val.get("values", [])
-            # Columna G es índice 6 (Descripción)
-            if len(cells) > 6:
-                note = cells[6].get("note", "")
+            # Columna H es índice 7 (Descripción)
+            if len(cells) > 7:
+                note = cells[7].get("note", "")
                 if note:
                     notes_by_row[r_idx + 1] = note
 
     for idx, r in enumerate(rows[1:], start=2):
-        padded = r + [""] * (7 - len(r))
-        cliente, dev, titulo, estado, prioridad, deadline, descripcion = padded[:7]
+        padded = r + [""] * (8 - len(r))
+        job_id, cliente, dev, titulo, estado, prioridad, deadline, descripcion = padded[:8]
         
         if filter_status and estado.lower() != filter_status.lower():
             continue
 
         item = {
             "row": idx,
+            "id": job_id,
             "cliente": cliente,
             "dev": dev,
             "titulo": titulo,
@@ -171,8 +172,14 @@ def add_trabajo(cliente, dev, titulo, estado="Pendiente", prioridad="Normal", de
     all_values = ws.get_all_values()
     next_row = len(all_values) + 1
 
-    row_values = [cliente, dev, titulo, estado, prioridad, deadline, descripcion]
-    range_name = f"A{next_row}:G{next_row}"
+    max_id = 0
+    for r in all_values[1:]:
+        if r and r[0].startswith("T-") and r[0][2:].isdigit():
+            max_id = max(max_id, int(r[0][2:]))
+    new_id = f"T-{max_id + 1:03d}"
+
+    row_values = [new_id, cliente, dev, titulo, estado, prioridad, deadline, descripcion]
+    range_name = f"A{next_row}:H{next_row}"
     ws.update(range_name=range_name, values=[row_values])
 
     today_str = datetime.now().strftime("%d/%m/%Y")
@@ -180,27 +187,27 @@ def add_trabajo(cliente, dev, titulo, estado="Pendiente", prioridad="Normal", de
     if initial_note:
         full_note += f" - {initial_note}"
     
-    set_cell_note(sh, ws.id, next_row, 7, full_note)
-    print(f"Trabajo agregado exitosamente en fila {next_row}: {cliente} - {titulo} [{prioridad}] ({estado})")
+    set_cell_note(sh, ws.id, next_row, 8, full_note)
+    print(f"Trabajo agregado exitosamente en fila {next_row} ({new_id}): {cliente} - {titulo} [{prioridad}] ({estado})")
     return next_row
 
 def update_bitacora(row, new_entry):
-    """Agrega un item cronológico a la bitácora (nota de la columna G) preservando todo lo previo"""
+    """Agrega un item cronológico a la bitácora (nota de la columna H) preservando todo lo previo"""
     sh, ws, _ = get_trabajos_sheet()
     notes = ws.get_notes()
     current_note = ""
-    if len(notes) >= row and len(notes[row - 1]) >= 7:
-        current_note = notes[row - 1][6] or ""
+    if len(notes) >= row and len(notes[row - 1]) >= 8:
+        current_note = notes[row - 1][7] or ""
     
     today_str = datetime.now().strftime("%d/%m/%Y")
     entry_line = f"[{today_str}] {new_entry.strip()}"
     
     if current_note.strip():
-        updated_note = f"{current_note.strip()}\n{entry_line}"
+        updated_note = f"{current_note.strip()}\n---\n{entry_line}"
     else:
         updated_note = entry_line
         
-    set_cell_note(sh, ws.id, row, 7, updated_note)
+    set_cell_note(sh, ws.id, row, 8, updated_note)
     print(f"Bitácora actualizada en fila {row}: {entry_line}")
 
 def update_field(row, col_letter, new_value):
@@ -216,7 +223,7 @@ def update_estado(row, nuevo_estado, motivo_o_detalle=""):
     if nuevo_estado not in estados_validos:
         raise ValueError(f"Estado inválido: {nuevo_estado}. Debe ser uno de {estados_validos}")
     
-    update_field(row, "D", nuevo_estado)
+    update_field(row, "E", nuevo_estado)
     detalle = f"Cambio de estado a '{nuevo_estado}'"
     if motivo_o_detalle:
         detalle += f": {motivo_o_detalle}"
@@ -228,7 +235,7 @@ def update_prioridad(row, nueva_prioridad, motivo=""):
     if nueva_prioridad not in prioridades_validas:
         raise ValueError(f"Prioridad inválida: {nueva_prioridad}. Debe ser una de {prioridades_validas}")
     
-    update_field(row, "E", nueva_prioridad)
+    update_field(row, "F", nueva_prioridad)
     detalle = f"Prioridad cambiada a '{nueva_prioridad}'"
     if motivo:
         detalle += f": {motivo}"
