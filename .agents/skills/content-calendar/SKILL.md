@@ -87,8 +87,12 @@ Toda pestaña mensual de calendario (`Cal MM-YY`) se estructura estrictamente en
 ## 🎨 Convenciones de Pestañas Mensuales en Google Sheets
 
 1. **Nomenclatura Obligatoria:** `Cal MM-YY` (Ej: `Cal 09-26` para Septiembre 2026, `Cal 10-26` para Octubre 2026).
-2. **Creación de Nuevo Mes:**
-   - Si la pestaña no existe, se crea con fila 1 congelada, fondo azul marino institucional (`#1B365D`), texto blanco en negrita, ancho de columnas autoajustado y validaciones de dropdown en columnas L y M.
+2. **Creación de Nuevo Mes (Estética y Orden de Espacios Obligatorios):**
+   - **Referencia estética:** Tomar como estándar visual la pestaña del mes anterior (ej. `Cal 11-26`), copiando su formato (`PASTE_FORMAT`) y validaciones (`PASTE_DATA_VALIDATION`).
+   - **Encabezado:** Fila 1 congelada (`frozenRowCount: 1`), fondo azul marino institucional (`#1B365D`), texto blanco en negrita.
+   - **Tipografía y alineación:** Fuente estándar (`Arial` 10pt), alineación horizontal según tabla (Centro para ID, Fecha, Formato, Pilar, Origen, Estado, Estado de Diseño, Links; Izquierda para Red Social, Indicación Visual, Gancho, Copy, CTA, Hashtags, Observaciones), ajuste de texto (*wrap text*) activado en todas las celdas.
+   - **Anchos y espacios:** Anchos de columna coherentes según su tipo de contenido (columnas cortas para ID, fechas y estados; columnas amplias para Indicación Visual y Copy, evitando textos cortados o espacios desproporcionados) y altura de filas suficiente para textos con saltos de línea.
+   - **Bordes y estados:** Bordes definidos en toda la grilla y validaciones de dropdown con colores condicionales en columnas **L (`Estado`)** y **M (`Estado de Diseño`)**.
    - Las filas de contenido se insertan directamente en el Sheet.
 3. **Consulta / Lectura:**
    - Para responder consultas, auditar o diseñar piezas, se leen los datos directamente de la pestaña correspondiente de Google Sheets mediante la API de Google / Python.

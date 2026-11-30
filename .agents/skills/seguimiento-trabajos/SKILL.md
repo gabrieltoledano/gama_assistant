@@ -28,6 +28,7 @@ description: Procedimiento operativo y asistente para el seguimiento y gestión 
    - **Regla general (1 Fila = 1 Trabajo):** por defecto, todo trabajo es una sola línea.
    - **Etapas y Deadlines intermedios:** si el trabajo tiene varias etapas, se gestionan en la **bitácora** de la misma fila, actualizando la columna `Deadline` a medida que se cumplen las metas intermedias y conservando el **deadline general final en la bitácora** para tenerlo a mano.
    - **Única excepción para dividir en líneas separadas:** cuando una tarea o etapa específica la debe realizar **otra persona** (`Dev` distinto), se crea una línea separada para poder asignarla a ese responsable.
+   - **Indicación explícita del usuario:** Si el usuario especifica expresamente que se trata de un **nuevo trabajo**, se crea como una fila nueva sin unificarlo con trabajos previos.
 
 3. **Modificaciones Quirúrgicas (Prohibido Redibujar):**
    - **Nunca** borrar la pestaña ni reescribir filas enteras que no hayan cambiado.
