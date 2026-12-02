@@ -60,7 +60,7 @@ description: Procedimiento operativo y asistente para el seguimiento y gestión 
 - **En curso (sin fecha o > 5 días):** Amarillo suave (`#fce8b2`).
 - **Finalizado:** Verde suave (`#b7e1cd`).
 - **Pausado / Cancelado:** Gris suave (`#e0e0e0`).
-- **Fee (Mantenimiento permanente):** Nunca vencen. Su `Deadline` corresponde al **día 5 de cada mes**; en cada intervención sobre la planilla donde se detecte un trabajo `Fee` con fecha vencida o actualizable, se debe actualizar su `Deadline` al día 5 del mes siguiente correspondiente.
+- **Fee (Mantenimiento permanente):** Violeta / lavanda suave (`#d9d2e9`). Nunca vencen. Su `Deadline` corresponde al **día 5 de cada mes**; en cada intervención sobre la planilla donde se detecte un trabajo `Fee` con fecha vencida o actualizable, se debe actualizar su `Deadline` al día 5 del mes siguiente correspondiente.
 
 ---
 
