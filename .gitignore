@@ -6,7 +6,10 @@
 # Tokens y secretos de autenticación (NUNCA SUBIR A GIT)
 .output/tokens/
 .output/tokens/*
+.output/Tokens/
+.output/Tokens/*
 .output/docs/client_secret*.json
+.output/Docs/client_secret*.json
 client_secret*.json
 google_token*.json
 
@@ -20,7 +23,11 @@ scratch/
 # Carpeta de salida general (artefactos pesados, imágenes, temporales)
 .output/*
 
-# EXCEPCIONES: Incluir en Git los scripts y la documentación técnica
+# EXCEPCIONES: Incluir en Git perfiles de clientes, scripts, docs e historial
+!.output/Clientes/
+!.output/Scripts/
+!.output/Docs/
+!.output/History/
 !.output/scripts/
 !.output/docs/
 !.output/history/

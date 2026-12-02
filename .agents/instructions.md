@@ -43,11 +43,11 @@ Según el pedido del usuario, el Orquestador activa el rol correspondiente ubica
    - El equipo de desarrollo **NO posee ejecutable local de PHP**. No intentar correr comandos `php` por terminal local.
    - Toda ejecución de scripts por consola, utilidades o consultas debe realizarse mediante **Python**.
 
-3. **Gestión de Configuración Personal & Credenciales (`.env` vs `.env.example`):**
-   - **Toda variable de configuración personal vive exclusivamente en `.env`** en la raíz del proyecto.
-   - Cada desarrollador (vos, Maxi) mantiene su propio archivo `.env` local (ignorado por Git) para credenciales de bases de datos y configuraciones específicas de su entorno.
+3. **Gestión de Configuración Personal & Credenciales (`.env` vs `.env.example` vs `.output/Clientes/`):**
+   - **Toda variable de configuración personal o de entorno vive exclusivamente en `.env`** en la raíz del proyecto (ignorado por Git): credenciales de BD local, API keys, rutas de tokens e IDs globales del entorno.
+   - **Los datos e IDs propios de cada cliente** (`Google Sheet URL`, carpetas de Drive del cliente, tono de voz, cuota) **viven en `.output/Clientes/[Cliente].md`** (versionado en Git) y **NO en `.env`**, ya que son compartidos e idénticos para cualquier persona del equipo.
    - **Google Workspace es 100% GLOBAL:** Los tokens de autenticación de Google de cada desarrollador se almacenan y consumen directamente desde su perfil de usuario (`~/.gemini/config/google_workspace/tokens/google_token.json`), sirviendo para todos los proyectos sin duplicarse dentro del repositorio.
-   - **`.env.example`** es la plantilla oficial versionada en Git que define qué variables existen.
+   - **`.env.example`** es la plantilla oficial versionada en Git (sin valores sensibles ni IDs propios precargados) que define qué variables debe completar cada desarrollador en su `.env`.
    - Nunca registrar claves personales, contraseñas ni tokens en archivos dentro de `.agents/` ni subirlos a Git.
 
 4. **Bitácora Viva del Proyecto (`.output/master.md`):**

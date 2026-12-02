@@ -2,18 +2,28 @@ import os
 import sys
 import time
 sys.stdout.reconfigure(encoding='utf-8')
-from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
+from auth_google import get_google_credentials
+from config import load_client_profile
 
-token_path = os.path.expanduser('~/.gemini/config/google_workspace/tokens/google_token.json')
-creds = Credentials.from_authorized_user_file(token_path)
-
+creds = get_google_credentials()
 drive_service = build('drive', 'v3', credentials=creds)
 slides_service = build('slides', 'v1', credentials=creds)
 sheets_service = build('sheets', 'v4', credentials=creds)
 
-SPREADSHEET_ID = '1XkuJwNVpZRcFDW6y9dosFNb1gtfqgPOYv131cTIC4G4'
-DEC_FOLDER_ID = '1J4HIm_JvdXnl4cK7mMSLspJXlZvx7-EL'
+# Leer IDs del cliente directamente desde .output/Clientes/Rapa.md (compartido en Git)
+rapa_profile = load_client_profile('Rapa')
+SPREADSHEET_ID = rapa_profile['spreadsheet_id']
+RAPA_FOLDER_ID = rapa_profile['drive_folder_id']
+
+PERIOD_NAME = '2026-12'
+_period_res = drive_service.files().list(
+    q=f"'{RAPA_FOLDER_ID}' in parents and name='{PERIOD_NAME}' and mimeType='application/vnd.google-apps.folder' and trashed=false",
+    fields='files(id, name)'
+).execute().get('files', [])
+if not _period_res:
+    raise RuntimeError(f"No se encontró la carpeta '{PERIOD_NAME}' dentro de Rapa ({RAPA_FOLDER_ID}).")
+DEC_FOLDER_ID = _period_res[0]['id']
 
 def ensure_public(file_id):
     try:
