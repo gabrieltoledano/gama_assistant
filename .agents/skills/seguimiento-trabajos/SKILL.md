@@ -47,7 +47,7 @@ description: Procedimiento operativo y asistente para el seguimiento y gestión 
 | **B** | **Cliente** | Menú desplegable vinculado a `Referencias!A2:A`. |
 | **C** | **Dev** | Menú desplegable vinculado a `Referencias!B2:B` (responsable: Maxi, Gabi, Gilda, Vane). |
 | **D** | **Titulo** | Nombre corto y sintético del trabajo. |
-| **E** | **Estado** | Menú desplegable: `Pendiente`, `En curso`, `Finalizado`, `Pausado`, `Cancelado`. |
+| **E** | **Estado** | Menú desplegable: `Pendiente`, `En curso`, `Finalizado`, `Pausado`, `Cancelado`, `Fee`. |
 | **F** | **Prioridad** | Menú desplegable: `Urgente`, `Alta`, `Normal` (por defecto), `Baja`. |
 | **G** | **Deadline** | Fecha límite o entrega acordada (`DD/MM/AAAA` o `AAAA-MM-DD`). |
 | **H** | **Descripción** | Alcance general en celda. **Bitácora histórica viva en NOTA (hover).** |
@@ -60,6 +60,7 @@ description: Procedimiento operativo y asistente para el seguimiento y gestión 
 - **En curso (sin fecha o > 5 días):** Amarillo suave (`#fce8b2`).
 - **Finalizado:** Verde suave (`#b7e1cd`).
 - **Pausado / Cancelado:** Gris suave (`#e0e0e0`).
+- **Fee (Mantenimiento permanente):** Nunca vencen. Su `Deadline` corresponde al **día 5 de cada mes**; en cada intervención sobre la planilla donde se detecte un trabajo `Fee` con fecha vencida o actualizable, se debe actualizar su `Deadline` al día 5 del mes siguiente correspondiente.
 
 ---
 
