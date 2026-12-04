@@ -57,6 +57,12 @@ description: Procedimiento para planificar, auditar y gestionar calendarios de c
      - **En Copys persuasivos:** Separar párrafos (`\n\n`) y estructurar los ítems/viñetas en renglones individuales (`\n1️⃣ ...\n2️⃣ ...`).
      - 🚫 **Prohibido compactar textos largos en bloques continuos sin saltos de línea.** Todas las celdas deben formatearse con ajuste de texto (*wrap text*) para una lectura limpia y cómoda.
 
+7. **INMUTABILIDAD ABSOLUTA DE NÚMEROS DE PIEZA (ID):**
+   - Cuando un calendario ya existe y se requiere **cambiar de posición, cambiar fecha de publicación o eliminar una pieza**, **NUNCA JAMÁS se alteran ni renumeran los números de pieza (`ID`) de las piezas ya existentes**.
+   - No importa que, ante un reordenamiento o eliminación, los números de pieza dejen de ser correlativos en la grilla.
+   - **Alta de nuevas piezas:** Toda pieza nueva que se agregue llevará siempre el número inmediatamente posterior al **mayor número de pieza histórico existente** en ese calendario (esté presente o haya sido eliminado de la planilla).
+     - *Ejemplo:* Si el calendario originalmente tenía piezas del `01` al `08`, se elimina la pieza `08` y luego se crea una nueva, la nueva pieza será obligatoriamente la **`09`** (nunca reutilizar el `08`).
+
 ---
 
 ## 🏛️ Estándar Oficial de la Grilla (16 Campos Obligatorios en Google Sheets)
@@ -65,7 +71,7 @@ Toda pestaña mensual de calendario (`Cal MM-YY`) se estructura estrictamente en
 
 | # | Col | Campo | Tipo | Alineación | Valores Permitidos / Descripción |
 | :-: | :-: | :--- | :--- | :-: | :--- |
-| **1** | **A** | **ID** | Texto | Centro | `01`, `02`, `03`... (sin negritas). |
+| **1** | **A** | **ID** | Texto | Centro | `01`, `02`, `03`... (sin negritas). **INMUTABLE:** nunca renumerar al mover/eliminar; nuevas piezas usan el siguiente al mayor ID histórico. |
 | **2** | **B** | **Fecha Sugerida** | Fecha | Centro | Formato `DD/MM/YYYY`. |
 | **3** | **C** | **Red Social** | Texto | Izquierda | Plataformas destino (ej: `Instagram, Facebook`). |
 | **4** | **D** | **Formato** | Categoría | Centro | `Carrusel Técnico`, `Placa Estática`, `Video Reel`, `Story`. |
