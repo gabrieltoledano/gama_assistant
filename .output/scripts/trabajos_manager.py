@@ -161,7 +161,7 @@ def add_trabajo(cliente, dev, titulo, estado="Pendiente", prioridad="Normal", de
     if dev not in devs_validos:
         print(f"ADVERTENCIA: '{dev}' no figura en la columna Devs de Referencias.")
 
-    estados_validos = ["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado"]
+    estados_validos = ["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado", "Fee"]
     if estado not in estados_validos:
         raise ValueError(f"Estado inválido: {estado}. Debe ser uno de {estados_validos}")
 
@@ -219,7 +219,7 @@ def update_field(row, col_letter, new_value):
 
 def update_estado(row, nuevo_estado, motivo_o_detalle=""):
     """Actualiza quirúrgicamente el estado y registra el cambio en la bitácora"""
-    estados_validos = ["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado"]
+    estados_validos = ["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado", "Fee"]
     if nuevo_estado not in estados_validos:
         raise ValueError(f"Estado inválido: {nuevo_estado}. Debe ser uno de {estados_validos}")
     
@@ -309,7 +309,7 @@ if __name__ == "__main__":
 
     # Listar
     p_list = subparsers.add_parser("list")
-    p_list.add_argument("--status", choices=["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado"])
+    p_list.add_argument("--status", choices=["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado", "Fee"])
     
     # Recomendar
     subparsers.add_parser("recommend")
@@ -319,7 +319,7 @@ if __name__ == "__main__":
     p_add.add_argument("--cliente", required=True)
     p_add.add_argument("--dev", required=True)
     p_add.add_argument("--titulo", required=True)
-    p_add.add_argument("--estado", default="Pendiente", choices=["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado"])
+    p_add.add_argument("--estado", default="Pendiente", choices=["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado", "Fee"])
     p_add.add_argument("--prioridad", default="Normal", choices=["Urgente", "Alta", "Normal", "Baja"])
     p_add.add_argument("--deadline", default="")
     p_add.add_argument("--descripcion", default="")
@@ -328,7 +328,7 @@ if __name__ == "__main__":
     # Update estado
     p_st = subparsers.add_parser("set-estado")
     p_st.add_argument("--row", type=int, required=True)
-    p_st.add_argument("--estado", required=True, choices=["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado"])
+    p_st.add_argument("--estado", required=True, choices=["Pendiente", "En curso", "Finalizado", "Pausado", "Cancelado", "Fee"])
     p_st.add_argument("--detalle", default="")
 
     # Update prioridad
