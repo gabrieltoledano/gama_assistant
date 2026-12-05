@@ -68,7 +68,7 @@ Al pie de la lista (luego de 2 filas vacías) se encuentran:
    - Para informar cuánto debe una Agencia/Cliente o cuánto se le debe a un integrante del Staff, leer directamente las tablas de resumen al pie de la hoja del año vigente (o filtrar las filas con `Pendiente != 0` / `Saldo != 0`).
 
 6. **Sincronización Bilateral con `Roig Digital`:**
-   - **Planilla externa de Roig Digital:** `https://docs.google.com/spreadsheets/d/1_4KcdlOuEmuim81xuDCU2lgCv1UerbdV/edit` (ID: `1_4KcdlOuEmuim81xuDCU2lgCv1UerbdV`). *(Nota: si está en formato `.xlsx` en Drive, requiere convertirse a Google Sheet nativo para edición vía API).*
+   - **Planilla externa de Roig Digital:** `https://docs.google.com/spreadsheets/d/13xCBQ9TPXX4aCO3sd4kUiqm3SZu7MU0up387T2Ebdm0/edit?gid=1577461282#gid=1577461282` (ID: `13xCBQ9TPXX4aCO3sd4kUiqm3SZu7MU0up387T2Ebdm0`).
    - **Restricción estricta:** está **prohibido modificar** filas o datos ya cargados por el equipo de Roig Digital.
    - **Trabajos nuestros faltantes:** agregar en la hoja del año en curso de la planilla de Roig Digital los trabajos de GamaDigital que no estén registrados allí, y **pintar con fondo amarillo** todo lo nuevo agregado por nosotros.
    - **Pagos de Roig Digital:** revisar si el equipo administrativo de Roig Digital cargó pagos que aún no figuren en nuestra planilla, e incorporarlos en nuestra hoja del año en curso como líneas nuevas de cobro (`Importe = 0`, `Abonado = monto`).

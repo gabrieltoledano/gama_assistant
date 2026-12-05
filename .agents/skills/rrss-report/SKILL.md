@@ -47,6 +47,13 @@ Para generar el reporte se consolidan tres fuentes, organizadas localmente bajo 
 4. **Métricas de Cuenta & Resumen:**
    - Visualizaciones totales, alcance pago vs. orgánico, seguidores netos ganados/perdidos (follows/unfollows) y visitas al perfil.
 
+### Guía rápida de extracción en Meta Business Suite (paso a paso para el usuario)
+1. **Destrabar fechas:** En `Estadísticas → Resultados`, fijar el rango del mes cerrado (`01` al `30/31`) y volver a `Resumen` (hereda el rango).
+2. **Resumen (2 capturas):** En `Estadísticas → Resumen`, sacar captura de las tarjetas de *Rendimiento* para **Instagram** y otra cambiando el selector a **Facebook**.
+3. **Público (2 capturas):** En `Estadísticas → Público`, sacar captura de pantalla completa (Seguidores, Edad/sexo, Principales ciudades y países) para **Instagram** y otra para **Facebook** (no requiere rango de fechas).
+4. **Contenido Instagram (2 CSV):** En `Estadísticas → Contenido → Exportar datos`: pestaña **Instagram**, rango del mes, `Publicado` / `Total` / `Publicación` / `Fecha de creación` → exportar **Publicaciones** e **Historias** por separado.
+5. **Contenido Facebook (CSV o captura):** Si la página aparece en el modal de *Exportar datos*, bajar el CSV de Facebook; si no aparece, filtrar por **Facebook** en la tabla de `Estadísticas → Contenido` y sacar captura de la lista del mes.
+
 ---
 
 ## 🏛️ Estructura Estándar del Informe (11 Diapositivas)

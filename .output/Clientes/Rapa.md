@@ -32,6 +32,7 @@
 - **Octubre 2026 (Calendario):** [RAPA - Calendario Octubre 2026 RRSS](https://docs.google.com/presentation/d/1NhCsKEfBPeq68j6G1FIYwXnS7nyyJydFBesYxHHlRpY/edit)
 - **Octubre 2026 (Reporte Mensual RRSS):** [RAPA - Reporte Orgánico RRSS Octubre 2026](https://docs.google.com/presentation/d/1CeIWzJtq8C45TgYIt13P1oekEcs_N5DuNuTrZiINavg/edit)
 - **Noviembre 2026 (Calendario):** [RAPA - Calendario Noviembre 2026 RRSS](https://docs.google.com/presentation/d/1A0QEfDrd1nnPv0KCOwwCp03qiP92Ky-M5BCJTYSGGx4/edit)
+- **Noviembre 2026 (Reporte Mensual RRSS):** [RAPA - Reporte Orgánico RRSS Noviembre 2026](https://docs.google.com/presentation/d/1xPc5B21aUnnyaaKj129YiikdwA6UdNpaf-TzV_14Tw0/edit)
 - **Diciembre 2026 (Calendario - Preliminar):** [RAPA - Calendario Diciembre 2026 RRSS](https://docs.google.com/presentation/d/1_QVKbBAXx44UqVraUmTjJndo2ocHysJp2aIOaJHcH3k/edit)
 - **Carpeta de Períodos en Google Drive:** `Mi unidad/GamaDigital/Marketing/Rapa/` (`ID: 1yhIwHJ-2bjkvntIAfWVSaUmsOPsaWdWW`)
 - **Carpeta de Informes Mensuales:** `Informes RRSS Rapa` (`ID: 1jzq7Mf5nHqoF960DQgUwGYREk1A68nwj`)

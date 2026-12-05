@@ -52,7 +52,7 @@ print(f"Leídas {len(pieces_by_id)} piezas desde Cal 12-26.")
 
 # 2. Mapeo de assets visuales en Drive (2026-12) - Priorizando _demo para Stories y poster para Reels
 assets_map = {
-    "1": ["1vWnagk_QbCbTHeMiTB8ZK6QsW0xIOhtk"], # Arte preliminar horarios (pendiente confirmación horarios)
+    "1": ["1jUtYQ2HOQLfx2RPKRs2vCBTUpIQUtxyq"], # Horarios feriado y fiestas v002
     "2": [
         "1EL7EA2uTkYb193SBXO9W3C1AL1phySfk",
         "1AbUT9S-u3q2GJmEj1HLIqPhkM0Y-H0qP",
@@ -67,10 +67,11 @@ assets_map = {
     "5": ["1WldlTCTrNdns2lrplfFLtGb-K8gP9a6t"], # _demo_v001 Story preguntas
     "6": [], # Esperando videos de Hugo
     "7": ["1mLscE-lgboM4RBYdHspyagQtAXxsF3dG"], # Placa Navidad
-    "8": []  # Esperando material compilado / placa corporativa
+    "8": [], # Esperando material compilado / placa corporativa
+    "9": ["1aY0ireQN-UGo3H0ygqE5biMvRuyAipUw"]  # Horarios feriado y fiestas v001 (intercalada entre 5 y 6)
 }
 
-pending_info_ids = {"1", "6", "8"}
+pending_info_ids = {"6", "8"}
 
 print("Asegurando permisos públicos en assets...")
 image_urls = {}
@@ -386,19 +387,21 @@ gap_y = 180000
 row1_y = 950000
 row2_y = 950000 + card_height + gap_y
 
-ordered_ids = ["1", "2", "3", "4", "5", "6", "7", "8"]
+ordered_ids = ["1", "2", "3", "4", "5", "9", "6", "7", "8"]
 
 pending_notes = {
-    "1": "Pendiente confirmación de horarios (7, 8, 24 y 31/12).",
     "6": "Pendiente videos grabados por Hugo (depósito a salida).",
     "8": "Pendiente fotos/videos del año (o placa corporativa)."
 }
 
+card_width = 1560000
+gap_x = 150000
+
 for idx, pid in enumerate(ordered_ids):
     p = pieces_by_id.get(pid, {})
     pid_label = pid.zfill(2)
-    col = idx % 4
-    row = idx // 4
+    col = idx % 5
+    row = idx // 5
     x = start_x + col * (card_width + gap_x)
     y = row1_y if row == 0 else row2_y
 
